@@ -1,19 +1,14 @@
-
-import 'dart:convert';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart'
     show CircularProgressIndicator, Colors, Icons, SnackBar, SnackBarBehavior, ScaffoldMessenger, Theme, OutlineInputBorder, InputDecoration, TextFormField;
 import 'package:google_fonts/google_fonts.dart';
-import 'package:http/http.dart' as http;
 
 import '../Utils/AppColors.dart';
 import 'SectionWrapper.dart';
 
-// ── EmailJS credentials ────────────────────────────────────────────────────────
-const _serviceId  = 'service_vkfoua2';
-const _templateId = 'IK9n7_YFvxiysDH01';   // ✅ set
-const _publicKey  = 'YOUR_PUBLIC_KEY';    // ← replace
-const _toEmail    = 'usbilal992@gmail.com';
+// ── Contact Info Settings ───────────────────────────────────────────────────
+const _toEmail = 'usbilal992@gmail.com';
 
 // ══════════════════════════════════════════════════════════════════════════════
 
@@ -61,7 +56,7 @@ class _InfoPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Avatar + name card (like the screenshot)
+        // Avatar + name card
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
@@ -191,37 +186,25 @@ class _ContactFormState extends State<_ContactForm> {
     setState(() => _loading = true);
 
     try {
-      final response = await http.post(
-        Uri.parse('https://api.emailjs.com/api/v1.0/email/send'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'service_id':  _serviceId,
-          'template_id': _templateId,
-          'user_id':     _publicKey,
-          'template_params': {
-            'from_name':  _nameCtrl.text.trim(),
-            'from_email': _emailCtrl.text.trim(),
-            'phone':      _phoneCtrl.text.trim(),
-            'subject':    _subjectCtrl.text.trim(),
-            'message':    _msgCtrl.text.trim(),
-            'to_email':   _toEmail,
-          },
-        }),
-      );
+      // Write entry directly to Firebase Firestore
+      await FirebaseFirestore.instance.collection('messages').add({
+        'name':      _nameCtrl.text.trim(),
+        'email':     _emailCtrl.text.trim(),
+        'phone':     _phoneCtrl.text.trim(),
+        'subject':   _subjectCtrl.text.trim(),
+        'message':   _msgCtrl.text.trim(),
+        'timestamp': FieldValue.serverTimestamp(),
+      });
 
-      if (response.statusCode == 200) {
-        setState(() => _sent = true);
-        _nameCtrl.clear();
-        _emailCtrl.clear();
-        _phoneCtrl.clear();
-        _subjectCtrl.clear();
-        _msgCtrl.clear();
-        setState(() => _agreed = false);
-      } else {
-        _showSnack('Failed to send. Please try again.', error: true);
-      }
+      setState(() => _sent = true);
+      _nameCtrl.clear();
+      _emailCtrl.clear();
+      _phoneCtrl.clear();
+      _subjectCtrl.clear();
+      _msgCtrl.clear();
+      setState(() => _agreed = false);
     } catch (e) {
-      _showSnack('Network error. Check your connection.', error: true);
+      _showSnack('Failed to send message: ${e.toString()}', error: true);
     } finally {
       setState(() => _loading = false);
     }
@@ -259,7 +242,7 @@ class _ContactFormState extends State<_ContactForm> {
                 style: GoogleFonts.bebasNeue(
                     fontSize: 32, color: AppColors.white, letterSpacing: 2)),
             const SizedBox(height: 12),
-            Text("Thanks for reaching out. I'll reply to $_toEmail shortly.",
+            Text("Thanks for reaching out. I'll review your message shortly.",
                 textAlign: TextAlign.center,
                 style: GoogleFonts.spaceGrotesk(
                     fontSize: 13, color: AppColors.gray, height: 1.7)),
@@ -285,7 +268,6 @@ class _ContactFormState extends State<_ContactForm> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header (like screenshot)
             Text('Send Me a Message',
                 style: GoogleFonts.spaceGrotesk(
                     fontSize:   22,
