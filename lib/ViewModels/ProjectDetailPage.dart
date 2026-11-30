@@ -4,7 +4,6 @@
 //  PROJECT DETAIL PAGE — project_detail_page.dart
 // ══════════════════════════════════════════════════════════════════════════════
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -33,7 +32,7 @@ class _ProjectDetailPageState extends State<ProjectDetailPage> {
   Widget build(BuildContext context) {
     final w       = MediaQuery.of(context).size.width;
     final isMobile = w < 700;
-    final accent  = widget.data['accentColor'] as Color;
+    final accent  = AppColors.readable(widget.data['accentColor'] as Color);
     final bgImage = widget.data['bgImage'] as String?;
     final images  = (widget.data['images'] as List<String>?) ?? [];
     final desc    = widget.data['description'] as String? ??
@@ -49,7 +48,7 @@ class _ProjectDetailPageState extends State<ProjectDetailPage> {
             _HeroBanner(
               title:   widget.data['title'],
               tech:    widget.data['tech'],
-              icon:    widget.data['icon'],
+              icon:    widget.data['icon'] as IconData,
               accent:  accent,
               bgImage: bgImage,
               isMobile: isMobile,
@@ -94,7 +93,8 @@ class _ProjectDetailPageState extends State<ProjectDetailPage> {
 // ── Hero Banner ───────────────────────────────────────────────────────────────
 
 class _HeroBanner extends StatelessWidget {
-  final String title, tech, icon;
+  final String title, tech;
+  final IconData icon;
   final Color accent;
   final String? bgImage;
   final bool isMobile;
@@ -113,7 +113,7 @@ class _HeroBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: isMobile ? 260 : 380,
+      height: isMobile ? 300 : 400,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -134,7 +134,7 @@ class _HeroBanner extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end:   Alignment.bottomCenter,
                 colors: [
-                  Colors.black.withOpacity(0.4),
+                  AppColors.bg.withValues(alpha: 0.55),
                   AppColors.bg,
                 ],
               ),
@@ -150,23 +150,34 @@ class _HeroBanner extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Back button
-                  GestureDetector(
-                    onTap: onBack,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.arrow_back_ios,
-                            color: AppColors.gray, size: 14),
-                        const SizedBox(width: 6),
-                        Text(
-                          'BACK TO PROJECTS',
-                          style: GoogleFonts.spaceGrotesk(
-                            fontSize: 11,
-                            color: AppColors.gray,
-                            letterSpacing: 2,
-                          ),
+                  MouseRegion(
+                    cursor: SystemMouseCursors.click,
+                    child: GestureDetector(
+                      onTap: onBack,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                        decoration: BoxDecoration(
+                          color: AppColors.cardBg.withValues(alpha: 0.85),
+                          border: Border.all(color: AppColors.border),
+                          borderRadius: AppRadius.pillR,
                         ),
-                      ],
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.arrow_back_rounded,
+                                color: AppColors.text, size: 16),
+                            const SizedBox(width: 8),
+                            Text(
+                              'Back to projects',
+                              style: GoogleFonts.spaceGrotesk(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.text,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                   const Spacer(),
@@ -175,27 +186,43 @@ class _HeroBanner extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 12, vertical: 4),
                     decoration: BoxDecoration(
-                      color:   accent.withOpacity(0.15),
-                      border:  Border.all(color: accent.withOpacity(0.4)),
+                      color:   accent.withValues(alpha: 0.12),
+                      borderRadius: AppRadius.pillR,
                     ),
                     child: Text(
                       tech,
                       style: GoogleFonts.spaceGrotesk(
-                        fontSize: 11,
+                        fontSize: 12,
                         color:         accent,
-                        letterSpacing: 1.5,
                         fontWeight:    FontWeight.w600,
                       ),
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Text(
-                    '$icon  $title',
-                    style: GoogleFonts.bebasNeue(
-                      fontSize:      isMobile ? 40 : 64,
-                      color:         AppColors.white,
-                      letterSpacing: 3,
-                    ),
+                  Row(
+                    children: [
+                      Container(
+                        width: isMobile ? 40 : 56,
+                        height: isMobile ? 40 : 56,
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: 0.14),
+                          borderRadius: AppRadius.controlR,
+                        ),
+                        child: Icon(icon, color: accent, size: isMobile ? 22 : 30),
+                      ),
+                      SizedBox(width: isMobile ? 12 : 18),
+                      Expanded(
+                        child: Text(
+                          title,
+                          style: GoogleFonts.bebasNeue(
+                            fontSize:      isMobile ? 38 : 60,
+                            color:         AppColors.text,
+                            letterSpacing: 2,
+                            height: 1,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -323,24 +350,27 @@ class _InfoPanel extends StatelessWidget {
         Text(
           'ABOUT THIS PROJECT',
           style: GoogleFonts.spaceGrotesk(
-            fontSize: 11,
+            fontSize: 12,
             color:         AppColors.gray,
-            letterSpacing: 3,
+            letterSpacing: 2,
             fontWeight:    FontWeight.w600,
           ),
         ),
         Container(
           width: 32,
-          height: 2,
+          height: 3,
           margin: const EdgeInsets.symmetric(vertical: 12),
-          color: accent,
+          decoration: BoxDecoration(
+            color: accent,
+            borderRadius: AppRadius.pillR,
+          ),
         ),
         Text(
           desc,
           style: GoogleFonts.spaceGrotesk(
-            fontSize: 14,
+            fontSize: 15,
             color:  AppColors.gray,
-            height: 1.9,
+            height: 1.8,
           ),
         ),
         const SizedBox(height: 36),
@@ -349,9 +379,9 @@ class _InfoPanel extends StatelessWidget {
         Text(
           'KEY FEATURES',
           style: GoogleFonts.spaceGrotesk(
-            fontSize: 11,
+            fontSize: 12,
             color:         AppColors.gray,
-            letterSpacing: 3,
+            letterSpacing: 2,
             fontWeight:    FontWeight.w600,
           ),
         ),
@@ -375,7 +405,7 @@ class _InfoPanel extends StatelessWidget {
                   child: Text(
                     p,
                     style: GoogleFonts.spaceGrotesk(
-                      fontSize: 13,
+                      fontSize: 14,
                       color:  AppColors.accent,
                       height: 1.7,
                     ),
@@ -418,7 +448,7 @@ class _LaptopCarousel extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('🖼️', style: TextStyle(fontSize: 40)),
+                Icon(Icons.image_outlined, size: 40, color: AppColors.dimGray),
                 const SizedBox(height: 12),
                 Text(
                   'Screenshots Coming Soon',
@@ -450,8 +480,8 @@ class _LaptopCarousel extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text('🖼️',
-                          style: const TextStyle(fontSize: 36)),
+                      Icon(Icons.broken_image_outlined,
+                          size: 36, color: AppColors.dimGray),
                       const SizedBox(height: 8),
                       Text(
                         'Photo ${i + 1}',
@@ -482,18 +512,22 @@ class _LaptopCarousel extends StatelessWidget {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   border: Border.all(color: AppColors.border),
+                  borderRadius: AppRadius.controlR,
                 ),
-                child: const Icon(
-                  Icons.arrow_back_ios,
+                child: Icon(
+                  Icons.chevron_left_rounded,
                   color: AppColors.gray,
-                  size: 12,
+                  size: 18,
                 ),
               ),
             ),
             const SizedBox(width: 16),
 
-            // Dots
-            Row(
+            // Dots (scroll sideways when there are too many to fit)
+            Flexible(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
               children: List.generate(
                 images.length,
                     (i) => AnimatedContainer(
@@ -505,6 +539,8 @@ class _LaptopCarousel extends StatelessWidget {
                     color:  currentPage == i ? accent : AppColors.dimGray,
                     borderRadius: BorderRadius.circular(3),
                   ),
+                ),
+              ),
                 ),
               ),
             ),
@@ -520,11 +556,12 @@ class _LaptopCarousel extends StatelessWidget {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   border: Border.all(color: AppColors.border),
+                  borderRadius: AppRadius.controlR,
                 ),
-                child: const Icon(
-                  Icons.arrow_forward_ios,
+                child: Icon(
+                  Icons.chevron_right_rounded,
                   color: AppColors.gray,
-                  size: 12,
+                  size: 18,
                 ),
               ),
             ),
@@ -564,7 +601,7 @@ class _LaptopFrame extends StatelessWidget {
             border: Border.all(color: const Color(0xFF3A3A3C), width: 2.5),
             boxShadow: [
               BoxShadow(
-                color:      accent.withOpacity(0.12),
+                color:      accent.withValues(alpha: 0.12),
                 blurRadius: 40,
                 spreadRadius: 4,
               ),

@@ -15,11 +15,8 @@ class ParticlePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = AppColors.white.withOpacity(0.18)
-      ..strokeWidth = 1;
-
-    final dotPaint = Paint()..color = AppColors.white.withOpacity(0.25);
+    final dotPaint = Paint()..color = AppColors.text.withValues(alpha: AppColors.isDark ? 0.25 : 0.22);
+    final faintPaint = Paint()..color = AppColors.text.withValues(alpha: AppColors.isDark ? 0.07 : 0.08);
 
     final rng = math.Random(42);
     const cols = 36;
@@ -45,11 +42,7 @@ class ParticlePainter extends CustomPainter {
         if (inWaveZone) {
           canvas.drawCircle(Offset(x, y), 1.0, dotPaint);
         } else {
-          canvas.drawCircle(
-            Offset(x, y),
-            0.5,
-            Paint()..color = AppColors.white.withOpacity(0.07),
-          );
+          canvas.drawCircle(Offset(x, y), 0.5, faintPaint);
         }
       }
     }

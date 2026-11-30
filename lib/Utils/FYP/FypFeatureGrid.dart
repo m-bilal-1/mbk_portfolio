@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:google_fonts/google_fonts.dart';
 
- import '../../Models/fyp_models.dart';
+import '../../Models/fyp_models.dart';
 import '../../Utils/AppColors.dart';
 import 'FypShared.dart';
 
@@ -29,7 +29,7 @@ class FypFeatureGrid extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: cols,
-                childAspectRatio: cols == 1 ? 3.5 : 2.2,
+                mainAxisExtent: 104,
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
               ),
@@ -41,7 +41,15 @@ class FypFeatureGrid extends StatelessWidget {
                   child: FypGlowCard(
                     child: Row(
                       children: [
-                        Text(feat['icon']!, style: const TextStyle(fontSize: 24)),
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: AppColors.accentGlow.withValues(alpha: 0.1),
+                            borderRadius: AppRadius.controlR,
+                          ),
+                          child: Icon(feat.icon, size: 22, color: AppColors.accentGlow),
+                        ),
                         const SizedBox(width: 14),
                         Expanded(
                           child: Column(
@@ -49,16 +57,16 @@ class FypFeatureGrid extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                feat['title']!,
+                                feat.title,
                                 style: GoogleFonts.spaceGrotesk(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.white,
+                                  color: AppColors.text,
                                 ),
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                feat['desc']!,
+                                feat.desc,
                                 style: GoogleFonts.spaceGrotesk(
                                   fontSize: 11,
                                   color: AppColors.gray,

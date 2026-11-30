@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Colors, InkWell;
+import 'package:flutter/material.dart' show Colors;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
- import '../../Models/fyp_models.dart';
+import '../../Models/fyp_models.dart';
 import '../../Utils/AppColors.dart';
 import 'FypShared.dart';
 
@@ -31,7 +31,7 @@ class FypHeroSection extends StatelessWidget {
               style: GoogleFonts.spaceGrotesk(
                 fontSize: isMobile ? 26 : 40,
                 fontWeight: FontWeight.w700,
-                color: AppColors.white,
+                color: AppColors.text,
                 height: 1.15,
               ),
             ),
@@ -82,7 +82,7 @@ class FypHeroSection extends StatelessWidget {
         );
 
         final image = ClipRRect(
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: AppRadius.controlR,
           child: AspectRatio(
             aspectRatio: 16 / 10,
             child: Image.asset(
@@ -96,12 +96,16 @@ class FypHeroSection extends StatelessWidget {
           width: double.infinity,
           padding: EdgeInsets.all(isMobile ? 24 : 40),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF0A0A1A), Color(0xFF0A1A0A)],
+            gradient: LinearGradient(
+              colors: [
+                Color.alphaBlend(AppColors.accentGlow.withValues(alpha: 0.08), AppColors.cardBg),
+                AppColors.cardBg,
+              ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            border: Border.all(color: AppColors.accentGlow.withOpacity(0.3)),
+            border: Border.all(color: AppColors.accentGlow.withValues(alpha: 0.25)),
+            borderRadius: BorderRadius.circular(20),
           ),
           child: isMobile
               ? Column(
@@ -153,9 +157,10 @@ class _HeroButtonState extends State<_HeroButton> {
   @override
   Widget build(BuildContext context) {
     final content = MouseRegion(
+      cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: InkWell(
+      child: GestureDetector(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
@@ -163,15 +168,16 @@ class _HeroButtonState extends State<_HeroButton> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: widget.filled
-                ? AppColors.accentGlow.withOpacity(_hovered ? 0.85 : 1)
+                ? AppColors.accentGlow.withValues(alpha: _hovered ? 0.85 : 1)
                 : (_hovered
-                    ? AppColors.accentGlow.withOpacity(0.08)
+                    ? AppColors.accentGlow.withValues(alpha: 0.08)
                     : Colors.transparent),
             border: Border.all(
               color: widget.filled
                   ? Colors.transparent
-                  : AppColors.accentGlow.withOpacity(0.4),
+                  : AppColors.accentGlow.withValues(alpha: 0.4),
             ),
+            borderRadius: AppRadius.controlR,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -182,14 +188,14 @@ class _HeroButtonState extends State<_HeroButton> {
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
-                  color: widget.filled ? const Color(0xFF0A0A1A) : AppColors.white,
+                  color: widget.filled ? AppColors.onAccentGlow : AppColors.text,
                 ),
               ),
               const SizedBox(width: 8),
               Icon(
                 widget.icon,
                 size: 14,
-                color: widget.filled ? const Color(0xFF0A0A1A) : AppColors.white,
+                color: widget.filled ? AppColors.onAccentGlow : AppColors.text,
               ),
             ],
           ),

@@ -28,7 +28,7 @@ class ProjectImpactSection extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: cols,
-                childAspectRatio: cols == 1 ? 3.4 : 1.3,
+                mainAxisExtent: 128,
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
               ),
@@ -42,14 +42,22 @@ class ProjectImpactSection extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(item['icon']!, style: const TextStyle(fontSize: 28)),
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: AppColors.accentGlow.withValues(alpha: 0.1),
+                            borderRadius: AppRadius.controlR,
+                          ),
+                          child: Icon(item.icon, size: 22, color: AppColors.accentGlow),
+                        ),
                         const SizedBox(height: 10),
                         Text(
-                          item['label']!,
+                          item.title,
                           style: GoogleFonts.spaceGrotesk(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.white,
+                            color: AppColors.text,
                             height: 1.4,
                           ),
                         ),

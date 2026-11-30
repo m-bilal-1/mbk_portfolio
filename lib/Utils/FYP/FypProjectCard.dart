@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Colors, InkWell;
+import 'package:flutter/material.dart' show Colors;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../Models/fyp_models.dart';
@@ -34,12 +34,16 @@ class FypProjectCard extends StatelessWidget {
           width: double.infinity,
           padding: EdgeInsets.all(isMobile ? 24 : 36),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF0A0A1A), Color(0xFF0A1A0A)],
+            gradient: LinearGradient(
+              colors: [
+                Color.alphaBlend(AppColors.accentGlow.withValues(alpha: 0.08), AppColors.cardBg),
+                AppColors.cardBg,
+              ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            border: Border.all(color: AppColors.accentGlow.withOpacity(0.3)),
+            border: Border.all(color: AppColors.accentGlow.withValues(alpha: 0.25)),
+            borderRadius: BorderRadius.circular(20),
           ),
           child: isMobile
               ? Column(
@@ -83,8 +87,8 @@ class _Info extends StatelessWidget {
               width: 8,
               height: 8,
               margin: const EdgeInsets.only(right: 8),
-              decoration: const BoxDecoration(
-                color: Color(0xFF4CAF50),
+              decoration: BoxDecoration(
+                color: AppColors.success,
                 shape: BoxShape.circle,
               ),
             ),
@@ -106,7 +110,7 @@ class _Info extends StatelessWidget {
           style: GoogleFonts.spaceGrotesk(
             fontSize: isMobile ? 19 : 26,
             fontWeight: FontWeight.w700,
-            color: AppColors.white,
+            color: AppColors.text,
             height: 1.25,
           ),
         ),
@@ -172,7 +176,7 @@ class _Images extends StatelessWidget {
     final images = FypDetailsData.images;
     if (isMobile) {
       return ClipRRect(
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: AppRadius.controlR,
         child: AspectRatio(
           aspectRatio: 16 / 10,
           child: Image.asset(images.first, fit: BoxFit.cover),
@@ -184,7 +188,7 @@ class _Images extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(left: 28, top: 28),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: AppRadius.controlR,
             child: AspectRatio(
               aspectRatio: 9 / 16,
               child: Image.asset(images.first, fit: BoxFit.cover),
@@ -197,11 +201,13 @@ class _Images extends StatelessWidget {
           width: 140,
           child: Container(
             decoration: BoxDecoration(
-              border: Border.all(color: AppColors.accentGlow.withOpacity(0.4)),
+              color: AppColors.cardBg,
+              border: Border.all(color: AppColors.accentGlow.withValues(alpha: 0.4)),
+              borderRadius: AppRadius.controlR,
             ),
             padding: const EdgeInsets.all(4),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(2),
+              borderRadius: BorderRadius.circular(7),
               child: AspectRatio(
                 aspectRatio: 9 / 16,
                 child: Image.asset(images.last, fit: BoxFit.cover),
@@ -237,9 +243,10 @@ class _ActionButtonState extends State<_ActionButton> {
   @override
   Widget build(BuildContext context) {
     final content = MouseRegion(
+      cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: InkWell(
+      child: GestureDetector(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
@@ -247,11 +254,12 @@ class _ActionButtonState extends State<_ActionButton> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: widget.filled
-                ? AppColors.accentGlow.withOpacity(_hovered ? 0.85 : 1)
-                : (_hovered ? AppColors.accentGlow.withOpacity(0.08) : Colors.transparent),
+                ? AppColors.accentGlow.withValues(alpha: _hovered ? 0.85 : 1)
+                : (_hovered ? AppColors.accentGlow.withValues(alpha: 0.08) : Colors.transparent),
             border: Border.all(
-              color: widget.filled ? Colors.transparent : AppColors.accentGlow.withOpacity(0.4),
+              color: widget.filled ? Colors.transparent : AppColors.accentGlow.withValues(alpha: 0.4),
             ),
+            borderRadius: AppRadius.controlR,
           ),
           child: Text(
             widget.label,
@@ -259,7 +267,7 @@ class _ActionButtonState extends State<_ActionButton> {
               fontSize: 12,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5,
-              color: widget.filled ? const Color(0xFF0A0A1A) : AppColors.white,
+              color: widget.filled ? AppColors.onAccentGlow : AppColors.text,
             ),
           ),
         ),

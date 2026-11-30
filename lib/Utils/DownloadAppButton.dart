@@ -43,7 +43,10 @@ class _DownloadAppButtonState extends State<DownloadAppButton> {
             horizontal: compact ? 12 : 22,
             vertical: compact ? 7 : 14,
           ),
-          color: widget.color.withOpacity(_hovered ? 0.85 : 1),
+          decoration: BoxDecoration(
+            color: widget.color.withValues(alpha: _hovered ? 0.88 : 1),
+            borderRadius: BorderRadius.circular(compact ? 8 : 10),
+          ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -51,11 +54,10 @@ class _DownloadAppButtonState extends State<DownloadAppButton> {
                   size: compact ? 14 : 18, color: Colors.white),
               SizedBox(width: compact ? 6 : 10),
               Text(
-                compact ? 'DOWNLOAD APP' : 'DOWNLOAD APP FOR ANDROID',
+                compact ? 'Download app' : 'Download for Android',
                 style: GoogleFonts.spaceGrotesk(
-                  fontSize: compact ? 10 : 12.5,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: compact ? 1.5 : 1,
+                  fontSize: compact ? 12 : 14,
+                  fontWeight: FontWeight.w600,
                   color: Colors.white,
                 ),
               ),

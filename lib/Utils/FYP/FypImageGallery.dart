@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart' show Colors, Dialog, InteractiveViewer;
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../Models/fyp_models.dart';
 import '../../Utils/AppColors.dart';
@@ -19,7 +18,7 @@ class FypImageGallery extends StatelessWidget {
       context: context,
       barrierDismissible: true,
       barrierLabel: 'close',
-      barrierColor: Colors.black.withOpacity(0.9),
+      barrierColor: Colors.black.withValues(alpha: 0.9),
       pageBuilder: (_, __, ___) => Dialog(
         backgroundColor: Colors.transparent,
         insetPadding: const EdgeInsets.all(24),
@@ -97,13 +96,15 @@ class _GalleryTileState extends State<_GalleryTile> {
           decoration: BoxDecoration(
             border: Border.all(
               color: _hovered
-                  ? AppColors.accentGlow.withOpacity(0.4)
+                  ? AppColors.accentGlow.withValues(alpha: 0.4)
                   : AppColors.border,
             ),
+            borderRadius: AppRadius.cardR,
+            color: AppColors.cardBg,
           ),
           padding: const EdgeInsets.all(6),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(2),
+            borderRadius: BorderRadius.circular(9),
             child: AspectRatio(
               aspectRatio: 9 / 16,
               child: AnimatedScale(

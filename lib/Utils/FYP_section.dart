@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../Utils/AppColors.dart';
@@ -48,10 +48,10 @@ class FypSection extends StatelessWidget {
               spacing: 12,
               runSpacing: 12,
               children: const [
-                _FutureBadge(icon: '🏪', label: 'Play Store Release'),
-                _FutureBadge(icon: '🤖', label: 'Vertex AI / TFLite'),
-                _FutureBadge(icon: '⌚', label: 'IoT Wearable Support'),
-                _FutureBadge(icon: '🍎', label: 'iOS + Web Dashboard'),
+                _FutureBadge(icon: Icons.storefront_outlined, label: 'Play Store Release'),
+                _FutureBadge(icon: Icons.memory_rounded, label: 'Vertex AI / TFLite'),
+                _FutureBadge(icon: Icons.watch_outlined, label: 'IoT Wearable Support'),
+                _FutureBadge(icon: Icons.devices_outlined, label: 'iOS + Web Dashboard'),
               ],
             ),
           ],
@@ -62,7 +62,8 @@ class FypSection extends StatelessWidget {
 }
 
 class _FutureBadge extends StatelessWidget {
-  final String icon, label;
+  final IconData icon;
+  final String label;
   const _FutureBadge({required this.icon, required this.label});
 
   @override
@@ -70,19 +71,21 @@ class _FutureBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
+        color: AppColors.cardBg,
         border: Border.all(color: AppColors.border),
+        borderRadius: AppRadius.pillR,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(icon, style: const TextStyle(fontSize: 14)),
+          Icon(icon, size: 16, color: AppColors.accentGlow),
           const SizedBox(width: 8),
           Text(
             label,
             style: GoogleFonts.spaceGrotesk(
-              fontSize: 12,
-              color: AppColors.gray,
-              letterSpacing: 0.5,
+              fontSize: 13,
+              color: AppColors.accent,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ],

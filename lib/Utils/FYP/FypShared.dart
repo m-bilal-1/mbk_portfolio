@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Colors;
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../Utils/AppColors.dart';
@@ -64,13 +63,15 @@ class _FypGlowCardState extends State<FypGlowCard> {
         padding: widget.padding,
         decoration: BoxDecoration(
           color: (widget.enableHover && _hovered)
-              ? AppColors.accentGlow.withOpacity(0.05)
-              : Colors.transparent,
+              ? Color.alphaBlend(
+                  AppColors.accentGlow.withValues(alpha: 0.05), AppColors.cardBg)
+              : AppColors.cardBg,
           border: Border.all(
             color: (widget.enableHover && _hovered)
-                ? AppColors.accentGlow.withOpacity(0.3)
+                ? AppColors.accentGlow.withValues(alpha: 0.35)
                 : AppColors.border,
           ),
+          borderRadius: AppRadius.cardR,
         ),
         child: widget.child,
       ),
@@ -89,17 +90,17 @@ class FypChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = color ?? AppColors.accentGlow;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       decoration: BoxDecoration(
-        color: c.withOpacity(0.1),
-        border: Border.all(color: c.withOpacity(0.3)),
+        color: c.withValues(alpha: 0.1),
+        border: Border.all(color: c.withValues(alpha: 0.25)),
+        borderRadius: AppRadius.pillR,
       ),
       child: Text(
         label,
         style: GoogleFonts.spaceGrotesk(
-          fontSize: 11,
+          fontSize: 11.5,
           color: c,
-          letterSpacing: 1,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -122,7 +123,7 @@ class FypStepConnector extends StatelessWidget {
       child: Icon(
         vertical ? CupertinoIcons.arrow_down : CupertinoIcons.arrow_right,
         size: 16,
-        color: AppColors.accentGlow.withOpacity(0.6),
+        color: AppColors.accentGlow.withValues(alpha: 0.6),
       ),
     );
   }
@@ -158,8 +159,8 @@ class FypStepCard extends StatelessWidget {
             height: 22,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: AppColors.accentGlow.withOpacity(0.12),
-              border: Border.all(color: AppColors.accentGlow.withOpacity(0.4)),
+              color: AppColors.accentGlow.withValues(alpha: 0.12),
+              border: Border.all(color: AppColors.accentGlow.withValues(alpha: 0.4)),
               shape: BoxShape.circle,
             ),
             child: Text(
@@ -177,7 +178,7 @@ class FypStepCard extends StatelessWidget {
               label,
               style: GoogleFonts.spaceGrotesk(
                 fontSize: 12.5,
-                color: AppColors.white,
+                color: AppColors.text,
                 fontWeight: FontWeight.w600,
               ),
             ),

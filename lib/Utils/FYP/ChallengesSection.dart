@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Colors;
 import 'package:google_fonts/google_fonts.dart';
 
  import '../../Models/fyp_models.dart';
@@ -54,7 +53,7 @@ class ChallengesSection extends StatelessWidget {
                                 style: GoogleFonts.spaceGrotesk(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.white,
+                                  color: AppColors.text,
                                 ),
                               ),
                             ),
@@ -70,7 +69,7 @@ class ChallengesSection extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Icon(CupertinoIcons.checkmark_seal,
-                                size: 14, color: Colors.greenAccent.withOpacity(0.8)),
+                                size: 14, color: AppColors.success),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(

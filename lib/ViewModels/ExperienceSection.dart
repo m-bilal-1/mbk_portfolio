@@ -1,5 +1,4 @@
 // ─── EXPERIENCE SECTION ───────────────────────────────────────────────────────
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -47,13 +46,16 @@ class _ExperienceCardState extends State<_ExperienceCard> {
       onExit: (_) => setState(() => _hovered = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
-        margin: const EdgeInsets.only(bottom: 24),
-        padding: const EdgeInsets.all(28),
+        margin: const EdgeInsets.only(bottom: 20),
+        padding: EdgeInsets.all(isMobile ? 22 : 30),
         decoration: BoxDecoration(
-          color: _hovered ? AppColors.cardBg : Colors.transparent,
+          color: AppColors.cardBg,
           border: Border.all(
-            color: _hovered ? AppColors.dimGray : AppColors.border,
+            color: _hovered
+                ? AppColors.accentGlow.withValues(alpha: 0.35)
+                : AppColors.border,
           ),
+          borderRadius: AppRadius.cardR,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,7 +67,11 @@ class _ExperienceCardState extends State<_ExperienceCard> {
             ] else
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [_roleBadge(), _companyRow()],
+                children: [
+                  Flexible(child: _roleBadge()),
+                  const SizedBox(width: 16),
+                  _companyRow(),
+                ],
               ),
             const SizedBox(height: 20),
             ...widget.data['points'].map<Widget>(
@@ -79,8 +85,8 @@ class _ExperienceCardState extends State<_ExperienceCard> {
                       child: Container(
                         width: 4,
                         height: 4,
-                        decoration: const BoxDecoration(
-                          color: AppColors.gray,
+                        decoration: BoxDecoration(
+                          color: AppColors.accentGlow,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -110,7 +116,7 @@ class _ExperienceCardState extends State<_ExperienceCard> {
     style: GoogleFonts.spaceGrotesk(
       fontSize: 17,
       fontWeight: FontWeight.w700,
-      color: AppColors.white,
+      color: AppColors.text,
     ),
   );
 
@@ -127,16 +133,17 @@ class _ExperienceCardState extends State<_ExperienceCard> {
       ),
       const SizedBox(width: 12),
       Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
-          border: Border.all(color: AppColors.dimGray),
+          color: AppColors.accentGlow.withValues(alpha: 0.1),
+          borderRadius: AppRadius.pillR,
         ),
         child: Text(
           widget.data['duration'],
           style: GoogleFonts.spaceGrotesk(
-            fontSize: 10,
-            color: AppColors.gray,
-            letterSpacing: 1.2,
+            fontSize: 11,
+            color: AppColors.accentGlow,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),

@@ -1,6 +1,6 @@
 
 // ─── PORTFOLIO DATA ───────────────────────────────────────────────────────────
-import 'dart:ui';
+import 'package:flutter/material.dart';
 
 class PortfolioData {
   static const name = 'Muhammad Bilal Khan';
@@ -46,8 +46,7 @@ class PortfolioData {
       'title': 'AI Smart Health Monitor',
       'downloadUrl': healthAppDownloadPage,
       'tech': 'Flutter · MVVM · Google Flash',
-      'icon': '🩺',
-      'color': Color(0xFF1A1A2A),
+      'icon': Icons.monitor_heart_outlined,
       'accentColor': Color(0xFF9C27B0),
       'bgImage': 'Assets/projects/AI Smart Health Monitor/1.png',
       'images': [
@@ -70,15 +69,10 @@ class PortfolioData {
     {
       'title': 'Ktfinancial Website',
       'tech': 'Flutter Web',
-      'icon': '💼',
-      'color': Color(0xFF1A2A3A),
+      'icon': Icons.account_balance_outlined,
       'accentColor': Color(0xFFFFB300),
-      'bgImage': 'assets/projects/ktfinancial_bg.png',
-      'images': [
-        'assets/projects/ktfin_1.png',
-        'assets/projects/ktfin_2.png',
-        'assets/projects/ktfin_3.png',
-      ],
+      // No screenshots yet: the detail page shows "Screenshots Coming Soon".
+      'images': <String>[],
       'description': 'A sleek, high-performance financial platform engineered for a premium client experience, leveraging modern web standards to deliver flawlessly smooth interactions.',
       'points': [
         'Crafted a highly responsive, visually captivating client-facing interface tailored for the financial sector.',
@@ -90,8 +84,7 @@ class PortfolioData {
     {
       'title': 'Car Management System',
       'tech': 'Flutter · Firebase · Link Widget',
-      'icon': '🚗',
-      'color': Color(0xFF1A2A1A),
+      'icon': Icons.directions_car_outlined,
       'accentColor': Color(0xFF4CAF50),
       'bgImage': 'Assets/projects/Car Management System/1.png',
       'images': [
@@ -125,8 +118,7 @@ class PortfolioData {
     {
       'title': 'BMI Calculator & Tracker',
       'tech': 'Flutter · Dart',
-      'icon': '⚖️',
-      'color': Color(0xFF1A1A2A),
+      'icon': Icons.monitor_weight_outlined,
       'accentColor': Color(0xFF4A9EFF),
       'bgImage': 'Assets/projects/BMI Calculator & Tracker/1.png',
       'images': [
@@ -152,15 +144,10 @@ class PortfolioData {
     {
       'title': 'WhatsApp Clone UI',
       'tech': 'Flutter · UI',
-      'icon': '💬',
-      'color': Color(0xFF1A2A1A),
+      'icon': Icons.forum_outlined,
       'accentColor': Color(0xFF25D366),
-      'bgImage': 'assets/projects/wa_bg.png',
-      'images': [
-        'assets/projects/wa_1.png',
-        'assets/projects/wa_2.png',
-        'assets/projects/wa_3.png',
-      ],
+      // No screenshots yet: the detail page shows "Screenshots Coming Soon".
+      'images': <String>[],
       'description': 'A masterclass in pixel-perfect UI development, accurately replicating the globally recognized WhatsApp interface with high-fidelity, responsive layouts.',
       'points': [
         'Constructed a visually immersive chat interface that meticulously mirrors WhatsApp’s iconic design language.',
@@ -172,8 +159,7 @@ class PortfolioData {
     {
       'title': 'Advanced To-Do App',
       'tech': 'Flutter · Provider',
-      'icon': '✅',
-      'color': Color(0xFF2A1A1A),
+      'icon': Icons.checklist_rounded,
       'accentColor': Color(0xFFFF6B6B),
       'bgImage': 'Assets/projects/Advanced To-Do App/1.png',
       'images': [
@@ -188,27 +174,6 @@ class PortfolioData {
       ],
     },
   ];
-  static final Map<String, dynamic> fyp = {
-    'title': 'Final Year Project',
-    'subtitle': 'AI-Powered Smart Health Monitoring & Prediction System',
-    'tech': const ['Flutter', 'Dart', 'MVVM', 'Google Flash 2.5 Pro', 'Firebase', 'Provider', 'Google Fit API'],
-    'description':
-        'A modern AI-based cross-platform mobile application built with Flutter & MVVM architecture '
-        'that intelligently monitors, analyzes, and predicts users health status through AI-driven '
-        'insights — integrating real-time heart rate, SpO₂, temperature, and sleep data with '
-        'personalized recommendations and intelligent alerts. Planned for Google Play Store deployment.',
-    'features': const [
-      {'icon': '🧠', 'title': 'AI Prediction Engine',     'desc': 'Google Flash 2.5 Pro predicts fatigue, dehydration & irregular heartbeat from health data'},
-      {'icon': '📊', 'title': 'AI Smart Dashboard',       'desc': 'AI-generated charts, graphs, and trend summaries for daily health overview'},
-      {'icon': '🔔', 'title': 'AI Health Alerts',         'desc': 'AI-prioritized push notifications when critical health values are detected'},
-      {'icon': '🩺', 'title': 'Doctor Recommendation',    'desc': 'AI-based matching connects users with nearby doctors via telemedicine API'},
-      {'icon': '🥗', 'title': 'AI Recommendation System', 'desc': 'Personalized fitness, diet, and wellness advice based on daily health patterns'},
-      {'icon': '🔒', 'title': 'Secure Auth & Privacy',    'desc': 'Firebase auth with AI-driven risk detection for unusual login behavior'},
-    ],
-    'status': 'In Progress',
-    'year': 'Expected 2026',
-    'domain': 'Mobile App · AI · Cloud · MVVM',
-  };
   static const Map<String, List<String>> skills = {
     'Languages': ['Dart', 'Python', 'C++'],
     'Frameworks': ['Flutter', 'Firebase', 'Provider', 'Cubit/Bloc'],

@@ -5,6 +5,16 @@
 /// touching PortfolioData.dart at all. If you'd rather merge this into
 /// PortfolioData.fyp, copy the fields below into that map — the widgets
 /// only read from FypDetailsData, so update the imports in that case.
+import 'package:flutter/material.dart' show IconData, Icons;
+
+/// An icon + title (+ optional description) item.
+class FypIconItem {
+  final IconData icon;
+  final String title;
+  final String desc;
+  const FypIconItem(this.icon, this.title, [this.desc = '']);
+}
+
 class FypDetailsData {
   FypDetailsData._();
 
@@ -91,48 +101,23 @@ class FypDetailsData {
   ];
 
   // ── Key Features (8) ────────────────────────────────────────────────────
-  static const List<Map<String, String>> features = [
-    {
-      'icon': '❤️',
-      'title': 'Health Metrics',
-      'desc': 'Track blood pressure, blood sugar, temperature, BMI, heart '
-          'rate and SpO₂ in one place.',
-    },
-    {
-      'icon': '💧',
-      'title': 'Water Tracking',
-      'desc': 'Log daily water intake and monitor hydration progress over time.',
-    },
-    {
-      'icon': '🌙',
-      'title': 'Sleep Tracking',
-      'desc': 'Record and review sleep patterns to understand rest quality.',
-    },
-    {
-      'icon': '🏃',
-      'title': 'Exercise Tracking',
-      'desc': 'Track activity and exercise sessions with useful summaries.',
-    },
-    {
-      'icon': '📊',
-      'title': 'Health Dashboard',
-      'desc': 'A centralized dashboard bringing all health information together.',
-    },
-    {
-      'icon': '🤖',
-      'title': 'AI Health Insights',
-      'desc': 'AI analyzes available health data to surface understandable insights.',
-    },
-    {
-      'icon': '🎯',
-      'title': 'Personalized Recommendations',
-      'desc': 'Recommendations generated from the user\'s own health history.',
-    },
-    {
-      'icon': '📈',
-      'title': 'Health History',
-      'desc': 'Historical records so users can see how metrics change over time.',
-    },
+  static const List<FypIconItem> features = [
+    FypIconItem(Icons.favorite_border_rounded, 'Health Metrics',
+        'Track blood pressure, blood sugar, temperature, BMI, heart rate and SpO₂ in one place.'),
+    FypIconItem(Icons.water_drop_outlined, 'Water Tracking',
+        'Log daily water intake and monitor hydration progress over time.'),
+    FypIconItem(Icons.bedtime_outlined, 'Sleep Tracking',
+        'Record and review sleep patterns to understand rest quality.'),
+    FypIconItem(Icons.directions_run_rounded, 'Exercise Tracking',
+        'Track activity and exercise sessions with useful summaries.'),
+    FypIconItem(Icons.dashboard_outlined, 'Health Dashboard',
+        'A centralized dashboard bringing all health information together.'),
+    FypIconItem(Icons.auto_awesome_outlined, 'AI Health Insights',
+        'AI analyzes available health data to surface understandable insights.'),
+    FypIconItem(Icons.track_changes_rounded, 'Personalized Recommendations',
+        "Recommendations generated from the user's own health history."),
+    FypIconItem(Icons.insights_rounded, 'Health History',
+        'Historical records so users can see how metrics change over time.'),
   ];
 
   // ── AI + RAG pipeline (user-facing) ─────────────────────────────────────
@@ -250,11 +235,11 @@ class FypDetailsData {
   ];
 
   // ── Impact (qualitative, no invented numbers) ────────────────────────────
-  static const List<Map<String, String>> impact = [
-    {'icon': '🤖', 'label': 'AI-Powered Insights'},
-    {'icon': '📊', 'label': 'Health Data Tracking'},
-    {'icon': '🧠', 'label': 'Personalized Context'},
-    {'icon': '☁️', 'label': 'Cloud-Based Storage'},
+  static const List<FypIconItem> impact = [
+    FypIconItem(Icons.auto_awesome_outlined, 'AI-Powered Insights'),
+    FypIconItem(Icons.query_stats_rounded, 'Health Data Tracking'),
+    FypIconItem(Icons.psychology_outlined, 'Personalized Context'),
+    FypIconItem(Icons.cloud_outlined, 'Cloud-Based Storage'),
   ];
 
   // ── Disclaimer shown near the AI sections ────────────────────────────────

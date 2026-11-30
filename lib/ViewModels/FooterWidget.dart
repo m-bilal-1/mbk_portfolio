@@ -1,7 +1,8 @@
 // ─── FOOTER ───────────────────────────────────────────────────────────────────
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../Models/PortfolioData.dart';
 import '../Utils/AppColors.dart';
 
 class FooterWidget extends StatelessWidget {
@@ -9,17 +10,22 @@ class FooterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 700;
+
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 56, vertical: 28),
-      decoration: const BoxDecoration(
+      padding: EdgeInsets.symmetric(horizontal: isMobile ? 24 : 56, vertical: 28),
+      decoration: BoxDecoration(
         border: Border(top: BorderSide(color: AppColors.border)),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      // Wrap so the two labels stack instead of overflowing on narrow screens.
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        spacing: 24,
+        runSpacing: 8,
         children: [
           Text(
-            '© 2026 Muhammad Bilal Khan',
+            '© ${DateTime.now().year} ${PortfolioData.name}',
             style: GoogleFonts.spaceGrotesk(
               fontSize: 11,
               color: AppColors.gray,

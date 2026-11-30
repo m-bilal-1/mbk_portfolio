@@ -1,14 +1,16 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart'
-    show CircularProgressIndicator, Colors, Icons, SnackBar, SnackBarBehavior, ScaffoldMessenger, Theme, OutlineInputBorder, InputDecoration, TextFormField;
+    show CircularProgressIndicator, Colors, Icons, SnackBar, SnackBarBehavior, ScaffoldMessenger, OutlineInputBorder, InputDecoration, TextFormField;
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../Models/PortfolioData.dart';
 import '../Utils/AppColors.dart';
 import 'SectionWrapper.dart';
 
 // ── Contact Info Settings ───────────────────────────────────────────────────
-const _toEmail = 'usbilal992@gmail.com';
+const _toEmail = PortfolioData.email;
+final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
 // ══════════════════════════════════════════════════════════════════════════════
 
@@ -62,6 +64,7 @@ class _InfoPanel extends StatelessWidget {
           decoration: BoxDecoration(
             color:  AppColors.cardBg,
             border: Border.all(color: AppColors.border),
+            borderRadius: AppRadius.cardR,
           ),
           child: Row(
             children: [
@@ -69,16 +72,16 @@ class _InfoPanel extends StatelessWidget {
                 width:  48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color:        const Color(0xFF4A4AFF).withOpacity(0.2),
+                  color:        AppColors.accentGlow.withValues(alpha: 0.12),
                   shape:        BoxShape.circle,
                   border:       Border.all(
-                      color: const Color(0xFF4A4AFF), width: 2),
+                      color: AppColors.accentGlow.withValues(alpha: 0.6), width: 1.5),
                 ),
-                child: const Center(
+                child: Center(
                   child: Text('MBK',
-                      style: TextStyle(
+                      style: GoogleFonts.spaceGrotesk(
                           fontSize:   13,
-                          color:      Colors.white,
+                          color:      AppColors.accentGlow,
                           fontWeight: FontWeight.w700)),
                 ),
               ),
@@ -90,7 +93,7 @@ class _InfoPanel extends StatelessWidget {
                       style: GoogleFonts.spaceGrotesk(
                           fontSize:   14,
                           fontWeight: FontWeight.w700,
-                          color:      AppColors.white)),
+                          color:      AppColors.text)),
                   const SizedBox(height: 3),
                   Text('Flutter Developer',
                       style: GoogleFonts.spaceGrotesk(
@@ -112,20 +115,35 @@ class _InfoPanel extends StatelessWidget {
         const SizedBox(height: 32),
 
         // Contact items
-        _contactRow(Icons.email_outlined,    'EMAIL',    _toEmail),
+        _contactRow(Icons.email_outlined, 'EMAIL', _toEmail,
+            'mailto:$_toEmail'),
         const SizedBox(height: 16),
-        _contactRow(Icons.phone_outlined,    'PHONE',    '+92 328 0150503'),
+        _contactRow(Icons.phone_outlined, 'PHONE', '+92 328 0150503',
+            'tel:${PortfolioData.phone}'),
         const SizedBox(height: 16),
-        _contactRow(Icons.link,              'LINKEDIN', 'muhammad-b-3521b82a0'),
+        _contactRow(Icons.link, 'LINKEDIN', 'muhammad-b-3521b82a0',
+            PortfolioData.linkedin),
       ],
     );
   }
 
-  Widget _contactRow(IconData icon, String label, String value) =>
-      Row(
+  Widget _contactRow(IconData icon, String label, String value, String url) =>
+      MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+        onTap: () => launchUrl(Uri.parse(url)),
+        child: Row(
         children: [
-          Icon(icon, color: AppColors.gray, size: 16),
-          const SizedBox(width: 12),
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: AppColors.accentGlow.withValues(alpha: 0.1),
+              borderRadius: AppRadius.controlR,
+            ),
+            child: Icon(icon, color: AppColors.accentGlow, size: 17),
+          ),
+          const SizedBox(width: 14),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -143,6 +161,8 @@ class _InfoPanel extends StatelessWidget {
             ],
           ),
         ],
+      ),
+        ),
       );
 }
 
@@ -185,30 +205,52 @@ class _ContactFormState extends State<_ContactForm> {
 
     setState(() => _loading = true);
 
-    try {
-      // Write entry directly to Firebase Firestore
-      await FirebaseFirestore.instance.collection('messages').add({
-        'name':      _nameCtrl.text.trim(),
-        'email':     _emailCtrl.text.trim(),
-        'phone':     _phoneCtrl.text.trim(),
-        'subject':   _subjectCtrl.text.trim(),
-        'message':   _msgCtrl.text.trim(),
-        'timestamp': FieldValue.serverTimestamp(),
-      });
+    // Opens the visitor's email client with the message pre-filled.
+    final body = 'Name: ${_nameCtrl.text.trim()}\n'
+        'Email: ${_emailCtrl.text.trim()}\n'
+        'Phone: ${_phoneCtrl.text.trim()}\n\n'
+        '${_msgCtrl.text.trim()}';
+    final uri = Uri(
+      scheme: 'mailto',
+      path: _toEmail,
+      query: _encodeQuery({
+        'subject': _subjectCtrl.text.trim(),
+        'body': body,
+      }),
+    );
 
-      setState(() => _sent = true);
+    try {
+      final opened = await launchUrl(uri);
+      if (!mounted) return;
+      if (!opened) {
+        _showSnack('Could not open your email app. Please email $_toEmail directly.',
+            error: true);
+        return;
+      }
       _nameCtrl.clear();
       _emailCtrl.clear();
       _phoneCtrl.clear();
       _subjectCtrl.clear();
       _msgCtrl.clear();
-      setState(() => _agreed = false);
-    } catch (e) {
-      _showSnack('Failed to send message: ${e.toString()}', error: true);
+      setState(() {
+        _sent = true;
+        _agreed = false;
+      });
+    } catch (_) {
+      if (mounted) {
+        _showSnack('Could not open your email app. Please email $_toEmail directly.',
+            error: true);
+      }
     } finally {
-      setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
   }
+
+  // Uri(queryParameters:) encodes spaces as '+', which mail clients show
+  // literally, so encode with %20 instead.
+  String _encodeQuery(Map<String, String> params) => params.entries
+      .map((e) => '${e.key}=${Uri.encodeComponent(e.value)}')
+      .join('&');
 
   void _showSnack(String msg, {bool error = false}) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -216,9 +258,9 @@ class _ContactFormState extends State<_ContactForm> {
         content: Text(msg,
             style: GoogleFonts.spaceGrotesk(color: Colors.white)),
         backgroundColor:
-        error ? const Color(0xFFE53935) : const Color(0xFF43A047),
+        error ? AppColors.error : AppColors.success,
         behavior: SnackBarBehavior.floating,
-        shape: const RoundedRectangleBorder(),
+        shape: RoundedRectangleBorder(borderRadius: AppRadius.controlR),
       ),
     );
   }
@@ -231,24 +273,25 @@ class _ContactFormState extends State<_ContactForm> {
         padding: const EdgeInsets.all(40),
         decoration: BoxDecoration(
           color:  AppColors.cardBg,
-          border: Border.all(color: const Color(0xFF43A047).withOpacity(0.4)),
+          border: Border.all(color: AppColors.success.withValues(alpha: 0.4)),
+          borderRadius: AppRadius.cardR,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('✅', style: TextStyle(fontSize: 48)),
+            Icon(Icons.check_circle_outline_rounded, size: 52, color: AppColors.success),
             const SizedBox(height: 20),
-            Text('Message Sent!',
+            Text('Almost Done!',
                 style: GoogleFonts.bebasNeue(
-                    fontSize: 32, color: AppColors.white, letterSpacing: 2)),
+                    fontSize: 32, color: AppColors.text, letterSpacing: 2)),
             const SizedBox(height: 12),
-            Text("Thanks for reaching out. I'll review your message shortly.",
+            Text("Your email app should now be open with your message. Just hit send!",
                 textAlign: TextAlign.center,
                 style: GoogleFonts.spaceGrotesk(
                     fontSize: 13, color: AppColors.gray, height: 1.7)),
             const SizedBox(height: 28),
             _OutlineButton(
-              label: 'SEND ANOTHER',
+              label: 'Send another',
               onTap:  () => setState(() => _sent = false),
             ),
           ],
@@ -258,10 +301,11 @@ class _ContactFormState extends State<_ContactForm> {
 
     // ── Form ──────────────────────────────────────────────────────────────
     return Container(
-      padding: const EdgeInsets.all(32),
+      padding: EdgeInsets.all(MediaQuery.of(context).size.width < 700 ? 22 : 32),
       decoration: BoxDecoration(
         color:  AppColors.cardBg,
         border: Border.all(color: AppColors.border),
+        borderRadius: AppRadius.cardR,
       ),
       child: Form(
         key: _formKey,
@@ -272,7 +316,7 @@ class _ContactFormState extends State<_ContactForm> {
                 style: GoogleFonts.spaceGrotesk(
                     fontSize:   22,
                     fontWeight: FontWeight.w700,
-                    color:      AppColors.white)),
+                    color:      AppColors.text)),
             const SizedBox(height: 6),
             Text(
               "Let me know what you're working on and I'll get back to you.",
@@ -297,7 +341,7 @@ class _ContactFormState extends State<_ContactForm> {
               keyboard:   TextInputType.emailAddress,
               validator:  (v) {
                 if (v == null || v.trim().isEmpty) return 'Email is required';
-                if (!v.contains('@')) return 'Enter a valid email';
+                if (!_emailPattern.hasMatch(v.trim())) return 'Enter a valid email';
                 return null;
               },
             ),
@@ -342,17 +386,18 @@ class _ContactFormState extends State<_ContactForm> {
                     margin: const EdgeInsets.only(top: 1, right: 12),
                     decoration: BoxDecoration(
                       color:  _agreed
-                          ? const Color(0xFF4A4AFF)
+                          ? AppColors.accentGlow
                           : Colors.transparent,
                       border: Border.all(
                         color: _agreed
-                            ? const Color(0xFF4A4AFF)
+                            ? AppColors.accentGlow
                             : AppColors.dimGray,
                       ),
+                      borderRadius: BorderRadius.circular(5),
                     ),
                     child: _agreed
-                        ? const Icon(Icons.check,
-                        size: 12, color: Colors.white)
+                        ? Icon(Icons.check,
+                        size: 12, color: AppColors.onAccentGlow)
                         : null,
                   ),
                   Expanded(
@@ -374,11 +419,11 @@ class _ContactFormState extends State<_ContactForm> {
             SizedBox(
               width: double.infinity,
               child: _loading
-                  ? const Center(
+                  ? Center(
                   child: CircularProgressIndicator(
-                      color: AppColors.white, strokeWidth: 2))
+                      color: AppColors.accentGlow, strokeWidth: 2))
                   : _FilledButton(
-                label: 'SEND MESSAGE',
+                label: 'Send message',
                 onTap:  _submit,
               ),
             ),
@@ -412,8 +457,6 @@ class _Field extends StatefulWidget {
 }
 
 class _FieldState extends State<_Field> {
-  bool _focused = false;
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -422,54 +465,53 @@ class _FieldState extends State<_Field> {
         Text(
           '${widget.label} *',
           style: GoogleFonts.spaceGrotesk(
-              fontSize:      10,
+              fontSize:      11.5,
               color:         AppColors.gray,
-              letterSpacing: 2,
+              letterSpacing: 1,
               fontWeight:    FontWeight.w600),
         ),
         const SizedBox(height: 8),
         Focus(
-          onFocusChange: (f) => setState(() => _focused = f),
           child: TextFormField(
             controller:  widget.controller,
             keyboardType: widget.keyboard,
             maxLines:    widget.maxLines,
             validator:   widget.validator,
             style: GoogleFonts.spaceGrotesk(
-                fontSize: 13, color: AppColors.white),
+                fontSize: 14, color: AppColors.text),
             decoration: InputDecoration(
               hintText:       widget.hint,
               hintStyle:      GoogleFonts.spaceGrotesk(
-                  fontSize: 13, color: AppColors.dimGray),
+                  fontSize: 14, color: AppColors.gray.withValues(alpha: 0.6)),
               filled:         true,
-              fillColor:      AppColors.surface,
+              fillColor:      AppColors.bg,
               contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16, vertical: 14),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.zero,
+                borderRadius: AppRadius.controlR,
                 borderSide:   BorderSide(color: AppColors.border),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.zero,
+                borderRadius: AppRadius.controlR,
                 borderSide:   BorderSide(color: AppColors.border),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.zero,
+                borderRadius: AppRadius.controlR,
                 borderSide:   BorderSide(
-                    color: AppColors.white, width: 1.5),
+                    color: AppColors.accentGlow, width: 1.5),
               ),
               errorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.zero,
+                borderRadius: AppRadius.controlR,
                 borderSide:   BorderSide(
-                    color: const Color(0xFFE53935)),
+                    color: AppColors.error),
               ),
               focusedErrorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.zero,
+                borderRadius: AppRadius.controlR,
                 borderSide:   BorderSide(
-                    color: const Color(0xFFE53935), width: 1.5),
+                    color: AppColors.error, width: 1.5),
               ),
               errorStyle: GoogleFonts.spaceGrotesk(
-                  fontSize: 10, color: const Color(0xFFE53935)),
+                  fontSize: 10, color: AppColors.error),
             ),
           ),
         ),
@@ -495,6 +537,7 @@ class _FilledButtonState extends State<_FilledButton> {
   @override
   Widget build(BuildContext context) {
     return MouseRegion(
+      cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit:  (_) => setState(() => _hovered = false),
       child: GestureDetector(
@@ -502,17 +545,17 @@ class _FilledButtonState extends State<_FilledButton> {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(vertical: 16),
-          color: _hovered
-              ? AppColors.white.withOpacity(0.9)
-              : AppColors.white,
+          decoration: BoxDecoration(
+            color: AppColors.accentGlow.withValues(alpha: _hovered ? 0.88 : 1),
+            borderRadius: AppRadius.controlR,
+          ),
           child: Center(
             child: Text(
               widget.label,
               style: GoogleFonts.spaceGrotesk(
-                  fontSize:      11,
-                  fontWeight:    FontWeight.w700,
-                  color:         AppColors.bg,
-                  letterSpacing: 2.5),
+                  fontSize:      14,
+                  fontWeight:    FontWeight.w600,
+                  color:         AppColors.onAccentGlow),
             ),
           ),
         ),
@@ -536,6 +579,7 @@ class _OutlineButtonState extends State<_OutlineButton> {
   @override
   Widget build(BuildContext context) {
     return MouseRegion(
+      cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit:  (_) => setState(() => _hovered = false),
       child: GestureDetector(
@@ -545,17 +589,16 @@ class _OutlineButtonState extends State<_OutlineButton> {
           padding: const EdgeInsets.symmetric(
               horizontal: 28, vertical: 14),
           decoration: BoxDecoration(
-            color:  _hovered ? AppColors.white : Colors.transparent,
-            border: Border.all(
-                color: _hovered ? AppColors.white : AppColors.gray),
+            color:  _hovered ? AppColors.surface : Colors.transparent,
+            border: Border.all(color: AppColors.border),
+            borderRadius: AppRadius.controlR,
           ),
           child: Text(
             widget.label,
             style: GoogleFonts.spaceGrotesk(
-                fontSize:      11,
-                fontWeight:    FontWeight.w700,
-                color:         _hovered ? AppColors.bg : AppColors.gray,
-                letterSpacing: 2.5),
+                fontSize:      14,
+                fontWeight:    FontWeight.w600,
+                color:         AppColors.text),
           ),
         ),
       ),

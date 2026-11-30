@@ -1,15 +1,18 @@
 // ─── HERO SECTION ─────────────────────────────────────────────────────────────
-import 'package:flutter/cupertino.dart';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../Models/PortfolioData.dart';
 import '../Utils/AppColors.dart';
-import '../main.dart';
 import 'ParticlePainter.dart';
 
 class HeroSection extends StatefulWidget {
-  const HeroSection({super.key});
+  /// Scrolls the page to a section id (e.g. 'projects', 'contactform').
+  final void Function(String section)? onNavigate;
+
+  const HeroSection({super.key, this.onNavigate});
 
   @override
   State<HeroSection> createState() => _HeroSectionState();
@@ -44,9 +47,12 @@ class _HeroSectionState extends State<HeroSection>
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
     final isMobile = w < 700;
+    // Never shorter than the content needs, so short/landscape screens
+    // don't overflow the Spacer-based layout.
+    final h = math.max(MediaQuery.of(context).size.height, isMobile ? 720.0 : 760.0);
 
     return SizedBox(
-      height: MediaQuery.of(context).size.height,
+      height: h,
       child: Stack(
         children: [
           // Animated particle background
@@ -54,16 +60,16 @@ class _HeroSectionState extends State<HeroSection>
             animation: _particleCtrl,
             builder: (_, __) => CustomPaint(
               painter: ParticlePainter(_particleCtrl.value),
-              size: Size(w, MediaQuery.of(context).size.height),
+              size: Size(w, h),
             ),
           ),
           // Gradient overlay
           Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               gradient: RadialGradient(
-                center: Alignment(0.6, 0),
+                center: const Alignment(0.6, 0),
                 radius: 1.2,
-                colors: [Color(0x00080808), Color(0xFF080808)],
+                colors: [AppColors.bg.withValues(alpha: 0), AppColors.bg],
               ),
             ),
           ),
@@ -74,29 +80,45 @@ class _HeroSectionState extends State<HeroSection>
               padding: EdgeInsets.symmetric(
                 horizontal: isMobile ? 24 : 56,
               ),
+              child: Center(
+              child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: kContentMaxWidth),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Spacer(flex: 3),
                   // Tagline
-                  Row(
-                    children: [
-                      Container(
-                        width: 2,
-                        height: 14,
-                        color: AppColors.gray,
-                        margin: const EdgeInsets.only(right: 12),
-                      ),
-                      Text(
-                        '// CROSS-PLATFORM MOBILE SOLUTIONS',
-                        style: GoogleFonts.spaceGrotesk(
-                          fontSize: 11,
-                          color: AppColors.gray,
-                          letterSpacing: 2.5,
-                          fontWeight: FontWeight.w500,
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: AppColors.cardBg.withValues(alpha: 0.8),
+                      border: Border.all(color: AppColors.border),
+                      borderRadius: AppRadius.pillR,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 7,
+                          height: 7,
+                          margin: const EdgeInsets.only(right: 10),
+                          decoration: BoxDecoration(
+                            color: AppColors.success,
+                            shape: BoxShape.circle,
+                          ),
                         ),
-                      ),
-                    ],
+                        Flexible(
+                          child: Text(
+                            'Cross-platform mobile solutions',
+                            style: GoogleFonts.spaceGrotesk(
+                              fontSize: 12.5,
+                              color: AppColors.gray,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 20),
                   // Big title
@@ -112,7 +134,7 @@ class _HeroSectionState extends State<HeroSection>
                       'FLUTTER',
                       style: GoogleFonts.bebasNeue(
                         fontSize: isMobile ? 80 : 140,
-                        color: AppColors.white,
+                        color: AppColors.text,
                         height: 0.9,
                         letterSpacing: isMobile ? 4 : 8,
                       ),
@@ -122,7 +144,7 @@ class _HeroSectionState extends State<HeroSection>
                     'DEVELOPER',
                     style: GoogleFonts.bebasNeue(
                       fontSize: isMobile ? 80 : 140,
-                      color: AppColors.dimGray,
+                      color: AppColors.gray.withValues(alpha: 0.45),
                       height: 0.9,
                       letterSpacing: isMobile ? 4 : 8,
                     ),
@@ -140,13 +162,13 @@ class _HeroSectionState extends State<HeroSection>
                   ),
                   const SizedBox(height: 16),
                   SizedBox(
-                    width: isMobile ? w - 48 : w * 0.42,
+                    width: isMobile ? w - 48 : 560,
                     child: Text(
                       PortfolioData.intro,
                       style: GoogleFonts.spaceGrotesk(
-                        fontSize: 13.5,
+                        fontSize: isMobile ? 14 : 15.5,
                         color: AppColors.gray,
-                        height: 1.8,
+                        height: 1.75,
                       ),
                     ),
                   ),
@@ -157,14 +179,16 @@ class _HeroSectionState extends State<HeroSection>
                     runSpacing: 12,
                     children: [
                       _HeroButton(
-                        label: 'EXPLORE MY WORK',
+                        label: 'Explore my work',
+                        icon: Icons.arrow_forward_rounded,
                         filled: true,
-                        onTap: () {},
+                        onTap: () => widget.onNavigate?.call('projects'),
                       ),
                       _HeroButton(
-                        label: 'CONTACT ME',
+                        label: 'Contact me',
+                        icon: Icons.mail_outline_rounded,
                         filled: false,
-                        onTap: () {},
+                        onTap: () => widget.onNavigate?.call('contactform'),
                       ),
                     ],
                   ),
@@ -195,6 +219,8 @@ class _HeroSectionState extends State<HeroSection>
                   const SizedBox(height: 48),
                 ],
               ),
+              ),
+              ),
             ),
           ),
         ],
@@ -204,11 +230,13 @@ class _HeroSectionState extends State<HeroSection>
 }
 class _HeroButton extends StatefulWidget {
   final String label;
+  final IconData icon;
   final bool filled;
   final VoidCallback onTap;
 
   const _HeroButton({
     required this.label,
+    required this.icon,
     required this.filled,
     required this.onTap,
   });
@@ -223,34 +251,41 @@ class _HeroButtonState extends State<_HeroButton> {
   @override
   Widget build(BuildContext context) {
     return MouseRegion(
+      cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: GestureDetector(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          padding:
-          const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 15),
           decoration: BoxDecoration(
             color: widget.filled
-                ? (_hovered ? AppColors.white.withOpacity(0.9) : AppColors.white)
-                : Colors.transparent,
+                ? AppColors.accentGlow.withValues(alpha: _hovered ? 0.88 : 1)
+                : (_hovered ? AppColors.surface : Colors.transparent),
             border: Border.all(
-              color: widget.filled
-                  ? AppColors.white
-                  : (_hovered ? AppColors.white : AppColors.gray),
+              color: widget.filled ? AppColors.accentGlow : AppColors.border,
             ),
+            borderRadius: AppRadius.controlR,
           ),
-          child: Text(
-            widget.label,
-            style: GoogleFonts.spaceGrotesk(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: widget.filled
-                  ? AppColors.bg
-                  : (_hovered ? AppColors.white : AppColors.gray),
-              letterSpacing: 2.5,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                widget.label,
+                style: GoogleFonts.spaceGrotesk(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: widget.filled ? AppColors.onAccentGlow : AppColors.text,
+                ),
+              ),
+              const SizedBox(width: 10),
+              AnimatedSlide(
+                duration: const Duration(milliseconds: 200),
+                offset: Offset(_hovered ? 0.15 : 0, 0),
+                child: Icon(widget.icon, size: 17, color: widget.filled ? AppColors.onAccentGlow : AppColors.text),
+              ),
+            ],
           ),
         ),
       ),
@@ -271,17 +306,16 @@ class _StatBadge extends StatelessWidget {
         Text(
           value,
           style: GoogleFonts.bebasNeue(
-            fontSize: 32,
-            color: AppColors.white,
-            letterSpacing: 2,
+            fontSize: 34,
+            color: AppColors.text,
+            letterSpacing: 1.5,
           ),
         ),
         Text(
           label,
           style: GoogleFonts.spaceGrotesk(
-            fontSize: 11,
+            fontSize: 12.5,
             color: AppColors.gray,
-            letterSpacing: 1.5,
           ),
         ),
       ],

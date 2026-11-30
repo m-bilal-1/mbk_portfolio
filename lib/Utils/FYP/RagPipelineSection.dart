@@ -23,13 +23,14 @@ class RagPipelineSection extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                AppColors.accentGlow.withOpacity(0.08),
-                AppColors.surface,
+                AppColors.accentGlow.withValues(alpha: 0.08),
+                AppColors.cardBg,
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            border: Border.all(color: AppColors.accentGlow.withOpacity(0.3)),
+            border: Border.all(color: AppColors.accentGlow.withValues(alpha: 0.25)),
+            borderRadius: BorderRadius.circular(20),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,7 +95,7 @@ class RagPipelineSection extends StatelessWidget {
                 style: GoogleFonts.spaceGrotesk(
                   fontSize: 11,
                   fontStyle: FontStyle.italic,
-                  color: AppColors.gray.withOpacity(0.8),
+                  color: AppColors.gray.withValues(alpha: 0.8),
                   height: 1.6,
                 ),
               ),

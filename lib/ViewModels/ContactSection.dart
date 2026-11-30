@@ -1,7 +1,7 @@
 // ─── CONTACT SECTION ─────────────────────────────────────────────────────────
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../Models/PortfolioData.dart';
 import '../Utils/AppColors.dart';
@@ -42,16 +42,19 @@ class ContactSection extends StatelessWidget {
                   icon: Icons.email_outlined,
                   label: 'EMAIL',
                   value: PortfolioData.email,
+                  url: 'mailto:${PortfolioData.email}',
                 ),
                 _ContactItem(
                   icon: Icons.phone_outlined,
                   label: 'PHONE',
                   value: PortfolioData.phone,
+                  url: 'tel:${PortfolioData.phone}',
                 ),
                 _ContactItem(
                   icon: Icons.link,
                   label: 'LINKEDIN',
                   value: 'muhammad-b-3521b82a0',
+                  url: PortfolioData.linkedin,
                 ),
               ],
             ),
@@ -64,12 +67,13 @@ class ContactSection extends StatelessWidget {
 
 class _ContactItem extends StatefulWidget {
   final IconData icon;
-  final String label, value;
+  final String label, value, url;
 
   const _ContactItem({
     required this.icon,
     required this.label,
     required this.value,
+    required this.url,
   });
 
   @override
@@ -82,21 +86,35 @@ class _ContactItemState extends State<_ContactItem> {
   @override
   Widget build(BuildContext context) {
     return MouseRegion(
+      cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: AnimatedContainer(
+      child: GestureDetector(
+        onTap: () => launchUrl(Uri.parse(widget.url)),
+        child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         decoration: BoxDecoration(
-          color: _hovered ? AppColors.cardBg : Colors.transparent,
+          color: AppColors.cardBg,
           border: Border.all(
-            color: _hovered ? AppColors.dimGray : AppColors.border,
+            color: _hovered
+                ? AppColors.accentGlow.withValues(alpha: 0.4)
+                : AppColors.border,
           ),
+          borderRadius: AppRadius.cardR,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(widget.icon, color: AppColors.gray, size: 18),
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: AppColors.accentGlow.withValues(alpha: 0.1),
+                borderRadius: AppRadius.controlR,
+              ),
+              child: Icon(widget.icon, color: AppColors.accentGlow, size: 18),
+            ),
             const SizedBox(width: 14),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,7 +132,7 @@ class _ContactItemState extends State<_ContactItem> {
                   widget.value,
                   style: GoogleFonts.spaceGrotesk(
                     fontSize: 13,
-                    color: AppColors.white,
+                    color: AppColors.text,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -122,6 +140,7 @@ class _ContactItemState extends State<_ContactItem> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

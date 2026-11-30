@@ -1,6 +1,5 @@
 
 // ─── SKILLS SECTION ───────────────────────────────────────────────────────────
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -83,18 +82,22 @@ class _SkillChipState extends State<_SkillChip> {
         padding:
         const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: _hovered ? AppColors.white : Colors.transparent,
+          color: _hovered
+              ? AppColors.accentGlow.withValues(alpha: 0.1)
+              : AppColors.cardBg,
           border: Border.all(
-            color: _hovered ? AppColors.white : AppColors.dimGray,
+            color: _hovered
+                ? AppColors.accentGlow.withValues(alpha: 0.4)
+                : AppColors.border,
           ),
+          borderRadius: AppRadius.pillR,
         ),
         child: Text(
           widget.label,
           style: GoogleFonts.spaceGrotesk(
-            fontSize: 12,
-            color: _hovered ? AppColors.bg : AppColors.accent,
+            fontSize: 13,
+            color: _hovered ? AppColors.accentGlow : AppColors.accent,
             fontWeight: FontWeight.w500,
-            letterSpacing: 0.5,
           ),
         ),
       ),

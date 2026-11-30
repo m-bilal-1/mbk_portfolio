@@ -1,30 +1,9 @@
 // ─── PROJECTS SECTION ─────────────────────────────────────────────────────────
-// FILES NEEDED:
-//   • projects_section.dart      ← main grid (this file)
-//   • project_detail_page.dart   ← full detail page
-//
-// In PortfolioData.projects, add 'images' list to each project:
-//
-//  {
-//    'title': 'Car Management App',
-//    'tech': 'Flutter · Firebase',
-//    'icon': '🚗',
-//    'color': Color(0xFF1A2A1A),
-//    'accentColor': Color(0xFF4CAF50),
-//    'bgImage': 'assets/projects/car_bg.png',   // ← main bg photo
-//    'images': [                                 // ← carousel photos
-//      'assets/projects/car_1.png',
-//      'assets/projects/car_2.png',
-//      'assets/projects/car_3.png',
-//    ],
-//    'description': 'A full-featured car management...',  // ← long description
-//    'points': [...],
-//  },
-//
-// ──────────────────────────────────────────────────────────────────────────────
+// Grid of project cards; tapping a card opens ProjectDetailPage.
+// Project content lives in PortfolioData.projects.
 
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart' show Colors, Navigator, MaterialPageRoute, Theme, Scaffold, SingleChildScrollView, SafeArea, IconButton, Icons, PageController, GestureDetector, Material, InkWell;
+import 'package:flutter/material.dart' show Colors, Navigator, Icons;
 import 'package:google_fonts/google_fonts.dart';
 
 import '../Models/PortfolioData.dart';
@@ -54,7 +33,9 @@ class ProjectsSection extends StatelessWidget {
         physics: const NeverScrollableScrollPhysics(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: crossAxis,
-          childAspectRatio: isMobile ? 1.1 : 1.0,
+          // Fixed height instead of an aspect ratio, so cards don't
+          // overflow when the screen is narrow.
+          mainAxisExtent: 400,
           crossAxisSpacing: 20,
           mainAxisSpacing: 20,
         ),
@@ -80,15 +61,18 @@ class _ProjectCardState extends State<_ProjectCard> {
 
   @override
   Widget build(BuildContext context) {
-    final accent  = widget.data['accentColor'] as Color;
+    final accent  = AppColors.readable(widget.data['accentColor'] as Color);
     final bgImage = widget.data['bgImage'] as String?;
+    final isTouch = MediaQuery.of(context).size.width < 700;
 
     return MouseRegion(
+      cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit:  (_) => setState(() => _hovered = false),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
+      child: AnimatedSlide(
+        duration: const Duration(milliseconds: 220),
+        offset: Offset(0, _hovered ? -0.01 : 0),
+        child: GestureDetector(
           // ── Navigate to detail page ──────────────────────────────────────
           onTap: () => Navigator.push(
             context,
@@ -98,13 +82,23 @@ class _ProjectCardState extends State<_ProjectCard> {
           ),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 280),
+            clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: _hovered
-                  ? (widget.data['color'] as Color)
+                  ? Color.alphaBlend(accent.withValues(alpha: 0.05), AppColors.cardBg)
                   : AppColors.cardBg,
               border: Border.all(
-                color: _hovered ? accent.withOpacity(0.5) : AppColors.border,
+                color: _hovered ? accent.withValues(alpha: 0.45) : AppColors.border,
               ),
+              borderRadius: AppRadius.cardR,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(
+                      alpha: _hovered ? (AppColors.isDark ? 0.35 : 0.08) : 0),
+                  blurRadius: 28,
+                  offset: const Offset(0, 12),
+                ),
+              ],
             ),
             child: Stack(
               children: [
@@ -132,21 +126,33 @@ class _ProjectCardState extends State<_ProjectCard> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(widget.data['icon'],
-                              style: const TextStyle(fontSize: 32)),
                           Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 4),
+                            width: 46,
+                            height: 46,
                             decoration: BoxDecoration(
-                              border: Border.all(color: accent.withOpacity(0.4)),
+                              color: accent.withValues(alpha: 0.12),
+                              borderRadius: AppRadius.controlR,
                             ),
-                            child: Text(
-                              widget.data['tech'],
-                              style: GoogleFonts.spaceGrotesk(
-                                fontSize: 10,
-                                color: accent,
-                                letterSpacing: 1.2,
-                                fontWeight: FontWeight.w600,
+                            child: Icon(widget.data['icon'] as IconData,
+                                color: accent, size: 24),
+                          ),
+                          const SizedBox(width: 12),
+                          Flexible(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: accent.withValues(alpha: 0.1),
+                                borderRadius: AppRadius.pillR,
+                              ),
+                              child: Text(
+                                widget.data['tech'],
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.spaceGrotesk(
+                                  fontSize: 11,
+                                  color: accent,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),
@@ -156,17 +162,20 @@ class _ProjectCardState extends State<_ProjectCard> {
                       Text(
                         widget.data['title'],
                         style: GoogleFonts.spaceGrotesk(
-                          fontSize: 18,
+                          fontSize: 19,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.white,
+                          color: AppColors.text,
                         ),
                       ),
                       const SizedBox(height: 16),
                       Expanded(
-                        child: Column(
+                        child: ClipRect(
+                          child: SingleChildScrollView(
+                            physics: const NeverScrollableScrollPhysics(),
+                            child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: (widget.data['points'] as List)
-                              .take(4)
+                              .take(3)
                               .map<Widget>((p) => Padding(
                             padding: const EdgeInsets.only(bottom: 8),
                             child: Row(
@@ -189,7 +198,7 @@ class _ProjectCardState extends State<_ProjectCard> {
                                   child: Text(
                                     p,
                                     style: GoogleFonts.spaceGrotesk(
-                                      fontSize: 12,
+                                      fontSize: 13,
                                       color: AppColors.gray,
                                       height: 1.6,
                                     ),
@@ -201,6 +210,8 @@ class _ProjectCardState extends State<_ProjectCard> {
                             ),
                           ))
                               .toList(),
+                            ),
+                          ),
                         ),
                       ),
                       // ── "View Details" hint + optional download button ───
@@ -208,21 +219,25 @@ class _ProjectCardState extends State<_ProjectCard> {
                         children: [
                           AnimatedOpacity(
                             duration: const Duration(milliseconds: 250),
-                            opacity: _hovered ? 1.0 : 0.0,
+                            // Touch screens have no hover, so always show it there.
+                            opacity: (_hovered || isTouch) ? 1.0 : 0.75,
                             child: Row(
                               children: [
                                 Text(
-                                  'VIEW DETAILS',
+                                  'View details',
                                   style: GoogleFonts.spaceGrotesk(
-                                    fontSize: 10,
+                                    fontSize: 13,
                                     color: accent,
-                                    letterSpacing: 2.5,
-                                    fontWeight: FontWeight.w700,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
                                 const SizedBox(width: 6),
-                                Icon(Icons.arrow_forward,
-                                    color: accent, size: 12),
+                                AnimatedSlide(
+                                  duration: const Duration(milliseconds: 200),
+                                  offset: Offset(_hovered ? 0.25 : 0, 0),
+                                  child: Icon(Icons.arrow_forward_rounded,
+                                      color: accent, size: 15),
+                                ),
                               ],
                             ),
                           ),

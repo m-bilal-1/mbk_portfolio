@@ -1,10 +1,12 @@
 
 // ─── SECTION WRAPPER ─────────────────────────────────────────────────────────
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../Utils/AppColors.dart';
 
+/// Shared layout for every home-page section: consistent padding, a numbered
+/// heading, and content centred at [kContentMaxWidth] on wide screens.
 class SectionWrapper extends StatelessWidget {
   final String sectionNum;
   final String title;
@@ -25,43 +27,47 @@ class SectionWrapper extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: hPad, vertical: 80),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Section header
-          Row(
+      padding: EdgeInsets.symmetric(horizontal: hPad, vertical: isMobile ? 72 : 104),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: kContentMaxWidth),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Section header
               Text(
-                '$sectionNum/',
+                sectionNum,
                 style: GoogleFonts.spaceGrotesk(
-                  fontSize: 11,
-                  color: AppColors.gray,
-                  fontWeight: FontWeight.w500,
+                  fontSize: 12,
+                  color: AppColors.accentGlow,
+                  fontWeight: FontWeight.w600,
                   letterSpacing: 2,
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(height: 8),
               Text(
                 title.toUpperCase(),
                 style: GoogleFonts.bebasNeue(
-                  fontSize: isMobile ? 38 : 52,
-                  color: AppColors.white,
-                  letterSpacing: 4,
+                  fontSize: isMobile ? 40 : 56,
+                  color: AppColors.text,
+                  letterSpacing: 2,
+                  height: 1,
                 ),
               ),
+              Container(
+                width: 40,
+                height: 3,
+                margin: const EdgeInsets.only(top: 16, bottom: 44),
+                decoration: BoxDecoration(
+                  color: AppColors.accentGlow,
+                  borderRadius: AppRadius.pillR,
+                ),
+              ),
+              child,
             ],
           ),
-          Container(
-            width: 48,
-            height: 2,
-            margin: const EdgeInsets.only(top: 12, bottom: 40),
-            color: AppColors.white,
-          ),
-          child,
-        ],
+        ),
       ),
     );
   }
 }
-
