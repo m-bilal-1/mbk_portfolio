@@ -9,17 +9,26 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="MBK Portfolio">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="icons/Icon-192.png"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <title>Muhammad Bilal Khan – Flutter Developer</title>
   <style>
     body {
-      background-color: #080808;
+      background-color: #0A0A0B;
       margin: 0;
       padding: 0;
+    }
+    @media (prefers-color-scheme: light) {
+      body { background-color: #FAFAF9; }
     }
   </style>
 </head>
 <body>
+  <script>
+    // Match the loading background to the visitor's saved theme, if any.
+    var t = localStorage.getItem('theme');
+    if (t === 'light') document.body.style.backgroundColor = '#FAFAF9';
+    if (t === 'dark') document.body.style.backgroundColor = '#0A0A0B';
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
