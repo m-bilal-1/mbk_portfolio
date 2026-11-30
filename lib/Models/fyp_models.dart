@@ -27,7 +27,9 @@ class FypDetailsData {
       'AI-powered personalized insights.';
 
   // Set to null to hide the button.
-  static const String? githubUrl = 'https://github.com/m-bilal-1/AI-Health-Monitoring-System';
+  // Hidden while the repo is private. To show it again, use:
+  // 'https://github.com/m-bilal-1/AI-Health-Monitoring-System'
+  static const String? githubUrl = null;
 
   // Android APK download. Points at the newest GitHub Release asset, so
   // uploading a new release with the same file name updates it automatically.
