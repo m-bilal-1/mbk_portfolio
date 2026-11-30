@@ -78,6 +78,35 @@ class FypHeroSection extends StatelessWidget {
                   ),
               ],
             ),
+            const SizedBox(height: 14),
+            MouseRegion(
+              cursor: SystemMouseCursors.click,
+              child: GestureDetector(
+                onTap: () => launchUrl(
+                  Uri.parse(FypDetailsData.downloadPageUrl),
+                  webOnlyWindowName: '_self',
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(CupertinoIcons.link,
+                        size: 14, color: AppColors.accent),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        FypDetailsData.downloadPageUrl,
+                        style: GoogleFonts.spaceGrotesk(
+                          fontSize: 13,
+                          color: AppColors.accent,
+                          decoration: TextDecoration.underline,
+                          decorationColor: AppColors.accent,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ],
         );
 
