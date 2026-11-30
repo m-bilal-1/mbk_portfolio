@@ -8,6 +8,16 @@ class PortfolioData {
   static const email = 'usbilal992@gmail.com';
   static const phone = '+923280150503';
   static const linkedin = 'https://www.linkedin.com/in/muhammad-b-3521b82a0/';
+  static const github = 'https://github.com/m-bilal-1';
+  static const location = 'Pakistan';
+
+  /// Cycled through under the hero title.
+  static const roles = [
+    'Cross-platform mobile apps',
+    'Firebase-powered backends',
+    'AI-integrated experiences',
+    'Clean, responsive UI/UX',
+  ];
   // Download page for the health app (web/health/index.html).
   static const healthAppDownloadPage =
       'https://m-bilal-1.github.io/mbk_portfolio/health/';
@@ -44,6 +54,7 @@ class PortfolioData {
   static const List<Map<String, dynamic>> projects = [
     {
       'title': 'AI Smart Health Monitor',
+      'tags': ['Mobile', 'AI', 'Firebase'],
       'downloadUrl': healthAppDownloadPage,
       'tech': 'Flutter · MVVM · Google Flash',
       'icon': Icons.monitor_heart_outlined,
@@ -68,6 +79,7 @@ class PortfolioData {
     },
     {
       'title': 'Ktfinancial Website',
+      'tags': ['Web'],
       'tech': 'Flutter Web',
       'icon': Icons.account_balance_outlined,
       'accentColor': Color(0xFFFFB300),
@@ -83,6 +95,7 @@ class PortfolioData {
     },
     {
       'title': 'Car Management System',
+      'tags': ['Mobile', 'Firebase'],
       'tech': 'Flutter · Firebase · Link Widget',
       'icon': Icons.directions_car_outlined,
       'accentColor': Color(0xFF4CAF50),
@@ -117,6 +130,7 @@ class PortfolioData {
     },
     {
       'title': 'BMI Calculator & Tracker',
+      'tags': ['Mobile'],
       'tech': 'Flutter · Dart',
       'icon': Icons.monitor_weight_outlined,
       'accentColor': Color(0xFF4A9EFF),
@@ -143,6 +157,7 @@ class PortfolioData {
     },
     {
       'title': 'WhatsApp Clone UI',
+      'tags': ['Mobile', 'UI'],
       'tech': 'Flutter · UI',
       'icon': Icons.forum_outlined,
       'accentColor': Color(0xFF25D366),
@@ -158,6 +173,7 @@ class PortfolioData {
     },
     {
       'title': 'Advanced To-Do App',
+      'tags': ['Mobile'],
       'tech': 'Flutter · Provider',
       'icon': Icons.checklist_rounded,
       'accentColor': Color(0xFFFF6B6B),

@@ -1,5 +1,6 @@
 
 // ─── NAVIGATION BAR ───────────────────────────────────────────────────────────
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -15,19 +16,22 @@ const _navItems = [
 ];
 
 /// The "Contact" link covers both contact sections at the bottom.
-bool _isActive(String key, String active) =>
-    key == active || (key == 'contactform' && active == 'contact');
+bool _isActive(String key, String active) => key == active;
 
 class NavBar extends StatelessWidget {
   final bool solid;
   final String active;
   final void Function(String) onTap;
 
+  /// Page scroll progress (0..1), drawn as a thin bar under the nav.
+  final ValueListenable<double> progress;
+
   const NavBar({
     super.key,
     required this.solid,
     required this.active,
     required this.onTap,
+    required this.progress,
   });
 
   @override
@@ -35,7 +39,7 @@ class NavBar extends StatelessWidget {
     final w = MediaQuery.of(context).size.width;
     final isMobile = w < 900;
 
-    return AnimatedContainer(
+    final bar = AnimatedContainer(
       duration: const Duration(milliseconds: 250),
       decoration: BoxDecoration(
         color: solid ? AppColors.bg.withValues(alpha: 0.92) : Colors.transparent,
@@ -47,7 +51,8 @@ class NavBar extends StatelessWidget {
       ),
       child: SafeArea(
         bottom: false,
-        child: Center(
+        child: Align(
+          alignment: Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kContentMaxWidth + 112),
             child: Padding(
@@ -98,6 +103,24 @@ class NavBar extends StatelessWidget {
           ),
         ),
       ),
+    );
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        bar,
+        ValueListenableBuilder<double>(
+          valueListenable: progress,
+          builder: (_, value, __) => Align(
+            alignment: Alignment.centerLeft,
+            child: FractionallySizedBox(
+              widthFactor: value,
+              child: Container(height: 2, color: AppColors.accentGlow),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

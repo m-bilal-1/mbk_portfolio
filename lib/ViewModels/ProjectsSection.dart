@@ -16,31 +16,154 @@ import 'SectionWrapper.dart';
 //  PROJECTS GRID — projects_section.dart
 // ══════════════════════════════════════════════════════════════════════════════
 
-class ProjectsSection extends StatelessWidget {
+class ProjectsSection extends StatefulWidget {
   const ProjectsSection({super.key});
+
+  @override
+  State<ProjectsSection> createState() => _ProjectsSectionState();
+}
+
+class _ProjectsSectionState extends State<ProjectsSection> {
+  static const _all = 'All';
+  String _filter = _all;
+
+  /// Filter options, in the order tags first appear in the data.
+  List<String> get _filters {
+    final tags = <String>[_all];
+    for (final p in PortfolioData.projects) {
+      for (final t in (p['tags'] as List? ?? const [])) {
+        if (!tags.contains(t)) tags.add(t as String);
+      }
+    }
+    return tags;
+  }
+
+  int _count(String tag) => tag == _all
+      ? PortfolioData.projects.length
+      : PortfolioData.projects
+          .where((p) => (p['tags'] as List? ?? const []).contains(tag))
+          .length;
 
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
     final isMobile = w < 700;
     final crossAxis = isMobile ? 1 : 2;
+    final visible = PortfolioData.projects
+        .where((p) =>
+            _filter == _all ||
+            (p['tags'] as List? ?? const []).contains(_filter))
+        .toList();
 
     return SectionWrapper(
       sectionNum: '03',
       title: 'Projects',
-      child: GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: crossAxis,
-          // Fixed height instead of an aspect ratio, so cards don't
-          // overflow when the screen is narrow.
-          mainAxisExtent: 400,
-          crossAxisSpacing: 20,
-          mainAxisSpacing: 20,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final f in _filters)
+                _FilterChip(
+                  label: f,
+                  count: _count(f),
+                  selected: f == _filter,
+                  onTap: () => setState(() => _filter = f),
+                ),
+            ],
+          ),
+          const SizedBox(height: 28),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            child: GridView.builder(
+              key: ValueKey(_filter),
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: crossAxis,
+                // Fixed height instead of an aspect ratio, so cards don't
+                // overflow when the screen is narrow.
+                mainAxisExtent: 400,
+                crossAxisSpacing: 20,
+                mainAxisSpacing: 20,
+              ),
+              itemCount: visible.length,
+              itemBuilder: (_, i) => _ProjectCard(data: visible[i]),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FilterChip extends StatefulWidget {
+  final String label;
+  final int count;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _FilterChip({
+    required this.label,
+    required this.count,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  State<_FilterChip> createState() => _FilterChipState();
+}
+
+class _FilterChipState extends State<_FilterChip> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final sel = widget.selected;
+    final fg = sel ? AppColors.onAccentGlow : AppColors.text;
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+          decoration: BoxDecoration(
+            color: sel
+                ? AppColors.accentGlow
+                : (_hovered ? AppColors.surface : AppColors.cardBg),
+            border: Border.all(
+              color: sel ? AppColors.accentGlow : AppColors.border,
+            ),
+            borderRadius: AppRadius.pillR,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                widget.label,
+                style: GoogleFonts.spaceGrotesk(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: fg,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                '${widget.count}',
+                style: GoogleFonts.spaceGrotesk(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: fg.withValues(alpha: 0.6),
+                ),
+              ),
+            ],
+          ),
         ),
-        itemCount: PortfolioData.projects.length,
-        itemBuilder: (_, i) => _ProjectCard(data: PortfolioData.projects[i]),
       ),
     );
   }
@@ -64,6 +187,7 @@ class _ProjectCardState extends State<_ProjectCard> {
     final accent  = AppColors.readable(widget.data['accentColor'] as Color);
     final bgImage = widget.data['bgImage'] as String?;
     final isTouch = MediaQuery.of(context).size.width < 700;
+    final shots = (widget.data['images'] as List? ?? const []).length;
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -167,7 +291,29 @@ class _ProjectCardState extends State<_ProjectCard> {
                           color: AppColors.text,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          Icon(
+                            shots > 0
+                                ? Icons.photo_library_outlined
+                                : Icons.hourglass_empty_rounded,
+                            size: 13,
+                            color: AppColors.gray,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            shots > 0
+                                ? '$shots screenshot${shots == 1 ? '' : 's'}'
+                                : 'Screenshots coming soon',
+                            style: GoogleFonts.spaceGrotesk(
+                              fontSize: 12,
+                              color: AppColors.gray,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
                       Expanded(
                         child: ClipRect(
                           child: SingleChildScrollView(

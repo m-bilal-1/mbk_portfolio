@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../Models/PortfolioData.dart';
 import '../Utils/AppColors.dart';
+import '../Utils/Clipboard.dart';
 import 'SectionWrapper.dart';
 
 // ── Contact Info Settings ───────────────────────────────────────────────────
@@ -26,7 +27,7 @@ class ContactSectionForm extends StatelessWidget {
       color: AppColors.surface,
       child: SectionWrapper(
         sectionNum: '06',
-        title: "Let's Connect Via Mail",
+        title: "Let's Connect",
         child: isMobile
             ? const _ContactForm()
             : Row(
@@ -115,17 +116,36 @@ class _InfoPanel extends StatelessWidget {
         const SizedBox(height: 32),
 
         // Contact items
-        _contactRow(Icons.email_outlined, 'EMAIL', _toEmail,
-            'mailto:$_toEmail'),
+        _withCopy(
+          _contactRow(Icons.email_outlined, 'EMAIL', _toEmail,
+              'mailto:$_toEmail'),
+          _toEmail,
+          'Email',
+        ),
         const SizedBox(height: 16),
-        _contactRow(Icons.phone_outlined, 'PHONE', '+92 328 0150503',
-            'tel:${PortfolioData.phone}'),
+        _withCopy(
+          _contactRow(Icons.phone_outlined, 'PHONE', '+92 328 0150503',
+              'tel:${PortfolioData.phone}'),
+          PortfolioData.phone,
+          'Phone number',
+        ),
         const SizedBox(height: 16),
-        _contactRow(Icons.link, 'LINKEDIN', 'muhammad-b-3521b82a0',
-            PortfolioData.linkedin),
+        _contactRow(Icons.work_outline_rounded, 'LINKEDIN',
+            'muhammad-b-3521b82a0', PortfolioData.linkedin),
+        const SizedBox(height: 16),
+        _contactRow(Icons.code_rounded, 'GITHUB', 'm-bilal-1',
+            PortfolioData.github),
       ],
     );
   }
+
+  Widget _withCopy(Widget row, String text, String what) => Row(
+        children: [
+          Flexible(child: row),
+          const SizedBox(width: 12),
+          CopyButton(text: text, what: what, size: 28),
+        ],
+      );
 
   Widget _contactRow(IconData icon, String label, String value, String url) =>
       MouseRegion(
