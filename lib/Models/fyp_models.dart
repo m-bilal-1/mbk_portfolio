@@ -37,6 +37,11 @@ class FypDetailsData {
   static const String? apkUrl =
       'https://github.com/m-bilal-1/mbk_portfolio/releases/latest/download/AI-Smart-Health-Monitor.apk';
 
+  // Download page (web/health/index.html) with screenshots, install steps
+  // and the APK button. The portfolio's "Download App" buttons open this.
+  static const String downloadPageUrl =
+      'https://m-bilal-1.github.io/mbk_portfolio/health/';
+
   // ── Images ──────────────────────────────────────────────────────────────
   static const List<String> images = [
     'Assets/projects/AI Smart Health Monitor/1.png',

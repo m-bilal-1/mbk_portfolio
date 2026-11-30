@@ -141,10 +141,13 @@ class _Info extends StatelessWidget {
             ),
             if (FypDetailsData.apkUrl != null)
               _ActionButton(
-                label: 'Download APK',
+                label: 'Download App',
                 filled: false,
                 fullWidth: isMobile,
-                onTap: () => launchUrl(Uri.parse(FypDetailsData.apkUrl!)),
+                onTap: () => launchUrl(
+                  Uri.parse(FypDetailsData.downloadPageUrl),
+                  webOnlyWindowName: '_self',
+                ),
               ),
             if (FypDetailsData.githubUrl != null)
               _ActionButton(

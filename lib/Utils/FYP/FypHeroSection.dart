@@ -58,10 +58,13 @@ class FypHeroSection extends StatelessWidget {
                 ),
                 if (FypDetailsData.apkUrl != null)
                   _HeroButton(
-                    label: 'Download APK',
+                    label: 'Download App',
                     filled: true,
                     icon: CupertinoIcons.cloud_download,
-                    onTap: () => launchUrl(Uri.parse(FypDetailsData.apkUrl!)),
+                    onTap: () => launchUrl(
+                      Uri.parse(FypDetailsData.downloadPageUrl),
+                      webOnlyWindowName: '_self',
+                    ),
                     fullWidth: isMobile,
                   ),
                 if (FypDetailsData.githubUrl != null)

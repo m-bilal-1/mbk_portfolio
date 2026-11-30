@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Smart Health Monitor – Download for Android</title>
+<meta name="description" content="Download the AI Smart Health Monitor Android app: track vitals, scan medical reports, get AI health insights and medicine reminders.">
+<meta property="og:title" content="AI Smart Health Monitor – Download for Android">
+<meta property="og:description" content="Track vitals, scan medical reports and get AI-powered health insights.">
+<meta property="og:image" content="img/1.jpg">
+<meta name="theme-color" content="#080808">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808; --surface: #111111; --card: #0F0F0F; --border: #1E1E1E;
+    --white: #FFFFFF; --gray: #8A8A8A; --accent: #4A9EFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    background: var(--bg); color: var(--white); line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; }
+  .hero > *, .features > *, .gallery > *, .steps > * { min-width: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
+  nav a { text-decoration: none; color: var(--gray); font-size: 14px; transition: color .2s; }
+  nav a:hover { color: var(--white); }
+  .brand { font-weight: 700; color: var(--white); letter-spacing: .5px; }
+
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 48px 0 72px; }
+  .chip {
+    display: inline-block; font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--accent); border: 1px solid rgba(74,158,255,.35); padding: 6px 12px; margin-bottom: 20px;
+  }
+  h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; font-weight: 700; margin-bottom: 18px; }
+  .lead { color: var(--gray); font-size: 17px; max-width: 520px; margin-bottom: 32px; }
+
+  .download {
+    display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
+    background: var(--accent); color: #0A0A1A; font-weight: 700; font-size: 16px;
+    padding: 16px 28px; transition: transform .15s, box-shadow .2s;
+    box-shadow: 0 0 0 rgba(74,158,255,0);
+  }
+  .download:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(74,158,255,.35); }
+  .download svg { width: 22px; height: 22px; }
+  .meta { margin-top: 14px; color: var(--gray); font-size: 13px; }
+  .meta span + span::before { content: "·"; margin: 0 8px; }
+
+  .hero img { width: 100%; display: block; border: 1px solid var(--border); }
+
+  section { padding: 64px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 28px; margin-bottom: 8px; }
+  .sub { color: var(--gray); margin-bottom: 36px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feature { background: var(--card); border: 1px solid var(--border); padding: 24px; transition: border-color .2s; }
+  .feature:hover { border-color: rgba(74,158,255,.4); }
+  .feature .icon { font-size: 26px; margin-bottom: 12px; }
+  .feature h3 { font-size: 16px; margin-bottom: 6px; }
+  .feature p { color: var(--gray); font-size: 14px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .gallery button { all: unset; cursor: zoom-in; display: block; border: 1px solid var(--border); transition: border-color .2s; }
+  .gallery button:hover, .gallery button:focus-visible { border-color: var(--accent); }
+  .gallery img { width: 100%; display: block; }
+
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; }
+  .steps li { background: var(--card); border: 1px solid var(--border); padding: 24px; position: relative; }
+  .steps li::before {
+    counter-increment: step; content: counter(step);
+    display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center;
+    border: 1px solid var(--accent); color: var(--accent); font-weight: 700; margin-bottom: 14px;
+  }
+  .steps h3 { font-size: 15px; margin-bottom: 6px; }
+  .steps p { color: var(--gray); font-size: 14px; }
+  .note {
+    margin-top: 24px; padding: 16px 20px; border-left: 3px solid var(--accent);
+    background: var(--surface); color: var(--gray); font-size: 14px;
+  }
+
+  .cta { text-align: center; }
+  .cta .lead { margin: 0 auto 28px; }
+
+  footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--gray); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  dialog { border: none; background: transparent; max-width: 96vw; max-height: 96vh; margin: auto; padding: 0; }
+  dialog::backdrop { background: rgba(0,0,0,.88); }
+  dialog img { max-width: 96vw; max-height: 90vh; display: block; }
+  dialog button { all: unset; cursor: pointer; color: var(--white); font-size: 14px; display: block; text-align: right; padding: 10px 0; width: 100%; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 16px; }
+    .hero img { order: -1; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .features, .steps, .gallery { grid-template-columns: 1fr; }
+    .download { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="../">Muhammad Bilal Khan</a>
+    <a href="../">← Back to portfolio</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="chip">Final Year Project · Android</span>
+      <h1>AI Smart Health Monitor</h1>
+      <p class="lead">Track your vitals, scan medical reports, and get AI-powered health insights. Medicine reminders, safe exercise plans and doctor recommendations are all in one app.</p>
+      <a class="download" href="https://github.com/m-bilal-1/mbk_portfolio/releases/latest/download/AI-Smart-Health-Monitor.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        Download APK
+      </a>
+      <p class="meta"><span>Version 1.0.0</span><span>95.6 MB</span><span>Android</span></p>
+    </div>
+    <img src="img/1.jpg" width="1600" height="900" alt="SmartHealth AI app: welcome screen and home screen with health tools">
+  </header>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="sub">One place for your everyday health data, explained in plain language.</p>
+    <div class="features">
+      <div class="feature"><div class="icon">🩺</div><h3>Health tools</h3><p>Log heart rate, SpO₂, blood pressure, sugar, temperature, BMI, water, sleep and steps.</p></div>
+      <div class="feature"><div class="icon">🧠</div><h3>AI health assistant</h3><p>Get personalized insights and an AI-generated health report based on your own readings.</p></div>
+      <div class="feature"><div class="icon">📄</div><h3>Medical report scanner</h3><p>Scan a lab report with your camera. The app reads the values and explains them.</p></div>
+      <div class="feature"><div class="icon">💊</div><h3>Medicine reminders</h3><p>Schedule doses and get notified on time, with alarm-style reminders.</p></div>
+      <div class="feature"><div class="icon">🏃</div><h3>Safe exercise plans</h3><p>Gentle workouts for people managing blood pressure or diabetes, with safety warnings.</p></div>
+      <div class="feature"><div class="icon">🔒</div><h3>Private &amp; secure</h3><p>Firebase sign-in, PIN and fingerprint app lock, and per-user secured cloud storage.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="sub">Tap any image to enlarge.</p>
+    <div class="gallery">
+      <button data-src="img/1.jpg"><img src="img/1.jpg" loading="lazy" width="1600" height="900" alt="Welcome and home screens"></button>
+      <button data-src="img/2.jpg"><img src="img/2.jpg" loading="lazy" width="1600" height="900" alt="BMI calculator with instant result and health tips"></button>
+      <button data-src="img/3.jpg"><img src="img/3.jpg" loading="lazy" width="1600" height="900" alt="Home screen with AI health assistant and health tools"></button>
+      <button data-src="img/4.jpg"><img src="img/4.jpg" loading="lazy" width="1600" height="900" alt="AI health assistant chat with quick questions and full health report"></button>
+      <button data-src="img/5.jpg"><img src="img/5.jpg" loading="lazy" width="1600" height="900" alt="Exercise program screen with safety warning"></button>
+      <button data-src="img/6.jpg"><img src="img/6.jpg" loading="lazy" width="1600" height="900" alt="Home screen and profile screen"></button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How to install</h2>
+    <p class="sub">The app isn't on the Play Store yet, so you install it directly.</p>
+    <ol class="steps">
+      <li><h3>Download</h3><p>Tap <strong>Download APK</strong> on your Android phone.</p></li>
+      <li><h3>Open the file</h3><p>Open <em>AI-Smart-Health-Monitor.apk</em> from your notifications or Downloads.</p></li>
+      <li><h3>Allow install</h3><p>If asked, allow <strong>Install unknown apps</strong> for your browser or file manager.</p></li>
+      <li><h3>Sign up</h3><p>Open the app and create an account or sign in with Google.</p></li>
+    </ol>
+    <p class="note">Google Play Protect may show a warning because the app isn't from the Play Store. Tap <strong>More details → Install anyway</strong> to continue. This app is for information only and doesn't replace advice from a doctor.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Try it on your phone</h2>
+    <p class="lead">Free download. No ads.</p>
+    <a class="download" href="https://github.com/m-bilal-1/mbk_portfolio/releases/latest/download/AI-Smart-Health-Monitor.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+      Download APK
+    </a>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>© 2026 Muhammad Bilal Khan</span>
+    <a href="../">View full portfolio →</a>
+  </footer>
+</div>
+
+<dialog id="viewer" aria-label="Screenshot">
+  <button type="button" onclick="this.closest('dialog').close()">Close ✕</button>
+  <img alt="">
+</dialog>
+<script>
+  const viewer = document.getElementById('viewer');
+  const big = viewer.querySelector('img');
+  document.querySelectorAll('.gallery button').forEach(b => b.addEventListener('click', () => {
+    big.src = b.dataset.src; big.alt = b.querySelector('img').alt; viewer.showModal();
+  }));
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+</script>
+</body>
+</html>
