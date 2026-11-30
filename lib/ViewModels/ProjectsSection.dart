@@ -29,6 +29,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../Models/PortfolioData.dart';
 import '../Utils/AppColors.dart';
+import '../Utils/DownloadAppButton.dart';
 import 'ProjectDetailPage.dart';
 import 'SectionWrapper.dart';
 
@@ -64,7 +65,7 @@ class ProjectsSection extends StatelessWidget {
   }
 }
 
-// ── Project Card (Grid Tile) ───────────────────────────────────────────────────
+// ── Project Card (Grid Tile) ────────────────────────────────────────────────────
 
 class _ProjectCard extends StatefulWidget {
   final Map<String, dynamic> data;
@@ -202,26 +203,37 @@ class _ProjectCardState extends State<_ProjectCard> {
                               .toList(),
                         ),
                       ),
-                      // ── "View Details" hint ──────────────────────────────
-                      AnimatedOpacity(
-                        duration: const Duration(milliseconds: 250),
-                        opacity: _hovered ? 1.0 : 0.0,
-                        child: Row(
-                          children: [
-                            Text(
-                              'VIEW DETAILS',
-                              style: GoogleFonts.spaceGrotesk(
-                                fontSize: 10,
-                                color: accent,
-                                letterSpacing: 2.5,
-                                fontWeight: FontWeight.w700,
-                              ),
+                      // ── "View Details" hint + optional download button ───
+                      Row(
+                        children: [
+                          AnimatedOpacity(
+                            duration: const Duration(milliseconds: 250),
+                            opacity: _hovered ? 1.0 : 0.0,
+                            child: Row(
+                              children: [
+                                Text(
+                                  'VIEW DETAILS',
+                                  style: GoogleFonts.spaceGrotesk(
+                                    fontSize: 10,
+                                    color: accent,
+                                    letterSpacing: 2.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                                Icon(Icons.arrow_forward,
+                                    color: accent, size: 12),
+                              ],
                             ),
-                            const SizedBox(width: 6),
-                            Icon(Icons.arrow_forward,
-                                color: accent, size: 12),
-                          ],
-                        ),
+                          ),
+                          const Spacer(),
+                          if (widget.data['downloadUrl'] != null)
+                            DownloadAppButton(
+                              url: widget.data['downloadUrl'] as String,
+                              color: accent,
+                              compact: true,
+                            ),
+                        ],
                       ),
                     ],
                   ),

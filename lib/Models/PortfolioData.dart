@@ -8,6 +8,10 @@ class PortfolioData {
   static const email = 'usbilal992@gmail.com';
   static const phone = '+923280150503';
   static const linkedin = 'https://www.linkedin.com/in/muhammad-b-3521b82a0/';
+  // Download page for the health app (web/health/index.html).
+  static const healthAppDownloadPage =
+      'https://m-bilal-1.github.io/mbk_portfolio/health/';
+
   static const intro =
       'Passionate Flutter developer skilled in building cross-platform mobile apps '
       'with a strong focus on UI/UX design, state management, and Firebase integration. '
@@ -40,18 +44,19 @@ class PortfolioData {
   static const List<Map<String, dynamic>> projects = [
     {
       'title': 'AI Smart Health Monitor',
+      'downloadUrl': healthAppDownloadPage,
       'tech': 'Flutter · MVVM · Google Flash',
       'icon': '🩺',
       'color': Color(0xFF1A1A2A),
       'accentColor': Color(0xFF9C27B0),
-      'bgImage': 'assets/projects/AI Smart Health Monitor/1.png',
+      'bgImage': 'Assets/projects/AI Smart Health Monitor/1.png',
       'images': [
-        'assets/projects/AI Smart Health Monitor/1.png',
-        'assets/projects/AI Smart Health Monitor/2.png',
-        'assets/projects/AI Smart Health Monitor/3.png',
-        'assets/projects/AI Smart Health Monitor/4.png',
-        'assets/projects/AI Smart Health Monitor/5.png',
-        'assets/projects/AI Smart Health Monitor/6.png',
+        'Assets/projects/AI Smart Health Monitor/1.png',
+        'Assets/projects/AI Smart Health Monitor/2.png',
+        'Assets/projects/AI Smart Health Monitor/3.png',
+        'Assets/projects/AI Smart Health Monitor/4.png',
+        'Assets/projects/AI Smart Health Monitor/5.png',
+        'Assets/projects/AI Smart Health Monitor/6.png',
       ],
       'description': 'A cutting-edge, AI-driven health monitoring ecosystem that intelligently tracks vital signs and proactively predicts potential health risks.',
       'points': [

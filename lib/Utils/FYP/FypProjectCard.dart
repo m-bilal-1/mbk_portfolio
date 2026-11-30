@@ -130,25 +130,25 @@ class _Info extends StatelessWidget {
           spacing: 12,
           runSpacing: 12,
           children: [
-            _ActionButton(
-              label: 'View FYP Details',
-              filled: true,
-              fullWidth: isMobile,
-              onTap: () => Navigator.push(
-                context,
-                CupertinoPageRoute(builder: (_) => const FypDetailsScreen()),
-              ),
-            ),
             if (FypDetailsData.apkUrl != null)
               _ActionButton(
                 label: 'Download App',
-                filled: false,
+                filled: true,
                 fullWidth: isMobile,
                 onTap: () => launchUrl(
                   Uri.parse(FypDetailsData.downloadPageUrl),
                   webOnlyWindowName: '_self',
                 ),
               ),
+            _ActionButton(
+              label: 'View FYP Details',
+              filled: false,
+              fullWidth: isMobile,
+              onTap: () => Navigator.push(
+                context,
+                CupertinoPageRoute(builder: (_) => const FypDetailsScreen()),
+              ),
+            ),
             if (FypDetailsData.githubUrl != null)
               _ActionButton(
                 label: 'GitHub',

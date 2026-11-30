@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../Utils/AppColors.dart';
+import '../Utils/DownloadAppButton.dart';
 
 class ProjectDetailPage extends StatefulWidget {
   final Map<String, dynamic> data;
@@ -314,6 +315,10 @@ class _InfoPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (data['downloadUrl'] != null) ...[
+          DownloadAppButton(url: data['downloadUrl'] as String, color: accent),
+          const SizedBox(height: 36),
+        ],
         // Description
         Text(
           'ABOUT THIS PROJECT',
